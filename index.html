@@ -991,11 +991,11 @@ async function boot(){
  const cv=document.createElement('canvas');cv.setAttribute('role','img');cv.setAttribute('aria-label','مجسم مختبر علوم على منصة بيضاء وسط أرض يغطيها الضباب: طاولة عمل ومجهر ودوارق وأنابيب اختبار وبندول ونبتة');box.append(cv);
  const r=new T.WebGLRenderer({canvas:cv,antialias:!mob(),precision:'highp',powerPreference:'high-performance'});
  r.setPixelRatio(Math.min(mob()?1.4:1.6,devicePixelRatio||1));r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.NeutralToneMapping;r.toneMappingExposure=1.08;
- const SH=!mob();if(SH){r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap}
+ const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const SH=!mob()&&!iOS;if(SH){r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap}
  const FOG=new T.Color(0xe8f0f5);
  const scene=new T.Scene();scene.background=FOG.clone();scene.fog=new T.Fog(FOG.clone(),16,62);
  const cam=new T.PerspectiveCamera(36,1,.1,140);
- const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  /* أجهزة آبل تُظهر نقاطًا ملونة مع انعكاسات البيئة، فتُستبدل بإضاءة أقوى */
  if(!iOS){const pm=new T.PMREMGenerator(r);scene.environment=pm.fromScene(new T.RoomEnvironment(),.04).texture;scene.environmentIntensity=.55}
  scene.add(new T.HemisphereLight(0xf4f9ff,0xcfdbe4,iOS?1.9:1.25));
@@ -1012,7 +1012,8 @@ async function boot(){
  const tp=tg.attributes.position,tc=new Float32Array(tp.count*3),cA=new T.Color(0xf7fbfd),cB=new T.Color(0xd3e2ec);
  for(let i=0;i<tp.count;i++){const x=tp.getX(i),z=tp.getZ(i),y=height(x,z);tp.setY(i,y);const k=Math.min(1,Math.max(0,.55-y*.18+(fbm(x*.3,z*.3)-.5)*.4));const c=cA.clone().lerp(cB,k);tc.set([c.r,c.g,c.b],i*3)}
  tg.setAttribute('color',new T.BufferAttribute(tc,3));tg.computeVertexNormals();
- const ground=new T.Mesh(tg,new T.MeshStandardMaterial({vertexColors:true,roughness:1,metalness:0,envMapIntensity:0}));ground.receiveShadow=SH;scene.add(ground);
+ if(iOS){/* إضاءة مخبوزة في الألوان بدل الإضاءة الحية */const nm=tg.attributes.normal,L=new T.Vector3(-14,13,9).normalize();for(let i=0;i<tp.count;i++){const d=Math.max(0,nm.getX(i)*L.x+nm.getY(i)*L.y+nm.getZ(i)*L.z),k=.86+.14*d;tc[i*3]*=k;tc[i*3+1]*=k;tc[i*3+2]*=k}tg.attributes.color.needsUpdate=true}
+ const ground=new T.Mesh(tg,(iOS?new T.MeshBasicMaterial({vertexColors:true}):new T.MeshStandardMaterial({vertexColors:true,roughness:1,metalness:0,envMapIntensity:0})));ground.receiveShadow=SH;scene.add(ground);
  const baseY=height(0,0);
  /* مجسم المختبر: المنصة وطاولة العمل والأدوات */
  const wide=()=>!mob();
@@ -1081,7 +1082,7 @@ async function boot(){
  /* كرسي دائري */
  const stool=new T.Group();const seat=M(new T.CylinderGeometry(.32,.32,.08,32),teal);seat.position.y=.66;stool.add(seat);const sp=M(new T.CylinderGeometry(.04,.04,.6,12),white);sp.position.y=.33;stool.add(sp);const sb=M(new T.CylinderGeometry(.24,.24,.04,32),white);stool.add(sb);put(stool,.2,.04,.75,null);
  return {root,world,swing};})();
- if(mob())LAB.root.traverse(o=>{if(o.isMesh&&o.material&&o.material.isMeshPhysicalMaterial){o.material.clearcoat=0;o.material.roughness=Math.max(o.material.roughness,.45)}});
+ if(mob()||iOS)LAB.root.traverse(o=>{if(o.isMesh&&o.material&&o.material.isMeshPhysicalMaterial){o.material.clearcoat=0;o.material.roughness=Math.max(o.material.roughness,.45);if(o.material.transmission){o.material.transmission=0;o.material.transparent=true;o.material.opacity=.35}}});
  const S=1.75;LAB.root.scale.setScalar(S);LAB.root.position.y=baseY+.36*S;LAB.root.rotation.y=-.35;
  LAB.root.traverse(o=>{if(o.isMesh){o.castShadow=o.castShadow&&SH;o.receiveShadow=SH}});
  const Rd=3.4;
@@ -1089,7 +1090,7 @@ async function boot(){
  const tile=new T.MeshPhysicalMaterial({color:0xf6f9fb,roughness:.55,clearcoat:.3,clearcoatRoughness:.5});
  const crate=(x,z,s,ry)=>{const b=new T.Mesh(new T.RoundedBoxGeometry(s,s*.8,s,2,.06),tile);b.position.set(x,height(x,z)+s*.35,z);b.rotation.y=ry;b.castShadow=b.receiveShadow=SH;scene.add(b)};
  crate(6.2,4.8,.9,.4);crate(7,3.9,.6,.9);crate(-6.4,4.6,.75,-.3);
- const flaskM=new T.MeshPhysicalMaterial({color:0xffffff,roughness:.05,transmission:mob()?0:.9,transparent:true,opacity:mob()?.5:1,thickness:.2});
+ const flaskM=new T.MeshPhysicalMaterial({color:0xffffff,roughness:.05,transmission:(mob()||iOS)?0:.9,transparent:true,opacity:(mob()||iOS)?.5:1,thickness:.2});
  const fl=new T.Mesh(new T.LatheGeometry([[0,0],[.55,0],[.6,.1],[.25,.9],[.18,1.3],[.2,1.35]].map(([a,b])=>new T.Vector2(a,b)),32),flaskM);fl.position.set(-5.6,height(-5.6,6),6);fl.scale.setScalar(.9);scene.add(fl);
  const liq=new T.Mesh(new T.LatheGeometry([[0,0],[.5,0],[.54,.1],[.36,.45],[0,.45]].map(([a,b])=>new T.Vector2(a,b)),32),new T.MeshStandardMaterial({color:0x5fd6cb,emissive:0x2bb5a8,emissiveIntensity:.5,roughness:.2}));liq.position.copy(fl.position);liq.position.y+=.02;liq.scale.setScalar(.88);scene.add(liq);
  /* ظل ناعم تحت القبة للجوال */
