@@ -328,6 +328,26 @@ html.still *,html.still *::before,html.still *::after{animation:none!important;t
 .sty-flat .sty-cs{position:static;width:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:22px;max-width:1200px;margin:0 auto}
 .sty-flat .sty-c{position:static;opacity:1;transform:none}.sty-flat .sty-c b{font-size:30px}.sty-flat .sty-c p{background:none;padding:0;margin:0}
 .rpv #story{display:none}
+
+/* ===== أنشطة المجتمع ===== */
+#hubList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px;align-items:start}
+.hb{border-radius:24px;background:#fff;box-shadow:inset 0 0 0 1px rgba(44,58,80,.08);overflow:hidden;transition:box-shadow .25s var(--out)}
+.hb summary{list-style:none;display:flex;align-items:center;gap:16px;padding:20px 22px;cursor:pointer;min-height:96px}
+.hb summary::-webkit-details-marker{display:none}
+.hb i{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:18px;background:var(--mint1);color:var(--teal);transition:transform .35s var(--out)}
+.hb.sky i{background:var(--sky1);color:#3f7fb5}.hb.lav i{background:var(--lav1);color:#6e5cb8}.hb.bei i{background:var(--bei1);color:#a0712c}
+.hb i svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hb span b{display:block;font:600 20px/1.4 "Readex Pro",Tahoma,sans-serif;color:var(--ink)}.hb span small{color:var(--soft);font-size:15px}
+.hb em{margin-inline-start:auto;width:12px;height:12px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:translateY(-3px) rotate(45deg);transition:transform .3s var(--out)}
+.hb[open] em{transform:translateY(3px) rotate(225deg)}
+.hb[open]{box-shadow:inset 0 0 0 1.5px var(--teal2)}
+.hb>div{padding:0 14px 14px;display:grid;gap:4px}
+.hb a{display:flex;justify-content:space-between;gap:12px;padding:12px 12px;border-radius:14px;color:var(--ink);text-decoration:none;font-weight:500;line-height:1.6;background:var(--mint1)}
+.hb.sky a{background:var(--sky1)}.hb.lav a{background:var(--lav1)}.hb.bei a{background:var(--bei1)}
+.hb a small{flex:none;color:var(--soft);font-size:14px;font-weight:400}
+@media(hover:hover) and (pointer:fine){.hb summary:hover i{transform:scale(1.07) rotate(-4deg)}.hb a:hover{color:var(--teal)}}
+@media(max-width:900px){#hubList{grid-template-columns:minmax(0,1fr);gap:12px}.hb summary{min-height:84px;padding:16px 18px}.hb i{width:52px;height:52px}}
+@media(min-width:901px) and (max-width:1200px){#hubList{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -336,7 +356,7 @@ html.still *,html.still *::before,html.still *::after{animation:none!important;t
 <header><div class="in">
 <a class="logo" href="#top" aria-label="أثر، الصفحة الرئيسية"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle cx="20" cy="20" r="17" stroke="#c6e4f8" stroke-width="3"/><circle cx="20" cy="20" r="11" stroke="#19b5ae" stroke-width="3" stroke-dasharray="52 18" stroke-linecap="round"/><circle cx="20" cy="20" r="4.5" fill="#2c3a50"/></svg>أثر</a>
 <img class="moe0" src="img/moe.png" width="400" height="304" alt="شعار وزارة التعليم">
-<nav aria-label="أقسام المنصة"><a href="#fields">التخصصات</a><a href="#about">المجتمع</a><a href="#goals">الأهداف</a><a href="#impact">الأثر</a><a href="#plan">الخطة</a><a href="#team">الفريق</a><a href="#courses">الدورات</a></nav>
+<nav aria-label="أقسام المنصة"><a href="#fields">التخصصات</a><a href="#about">المجتمع</a><a href="#goals">الأهداف</a><a href="#impact">الأثر</a><a href="#plan">الخطة</a><a href="#hub">الأنشطة</a><a href="#team">الفريق</a><a href="#courses">الدورات</a></nav>
 <button class="open pr" data-lib aria-haspopup="dialog"><svg class="ic" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 7h18M5 14h18M5 21h11"/></svg>التقارير</button>
 </div><div id="prog"></div></header>
 <main id="top">
@@ -364,6 +384,7 @@ html.still *,html.still *::before,html.still *::after{animation:none!important;t
 <section id="goals"><div class="gs"><canvas id="wv" aria-hidden="true"></canvas><div class="gt"><div class="g1"><h2>هدفنا هذا الفصل</h2><p class="sm" id="sm">رفع نسبة الطالبات المتقنات (16 من 20 فأكثر) في المواد العلمية بمقدار <mark>15 نقطة مئوية</mark>، وتقليل عدد الطالبات دون الإتقان بنسبة <mark>30%</mark>، بنهاية الفصل الدراسي.</p></div><div class="g2"><h3>كيف يتسع أثرنا؟</h3><ul id="goalList"></ul></div></div></div></section>
 <section class="band" id="impact"><div class="in"><h2>الأثر الموثّق</h2><p class="lead">نتيجتان مقيستان قبل التطبيق وبعده، ولكل منهما تقرير يمكن الرجوع إليه.</p><div id="mxs"></div></div></section>
 <section class="band" id="plan"><div class="in"><h2>خطة 18 أسبوعًا</h2><p class="lead">مدة اللقاء 45 دقيقة. اختاري أسبوعًا من الخط الزمني، أو نوع النشاط من الأزرار.</p><div class="spw"><div class="sp" id="sp"></div></div><div class="chips" id="chips" role="group" aria-label="نوع النشاط"></div><div id="weeks"></div></div></section>
+<section class="band" id="hub"><div class="in"><h2>أنشطة المجتمع</h2><p class="lead">كل نشاط نفّذه المجتمع هذا الفصل، مع تقاريره وشواهده.</p><div id="hubList"></div></div></section>
 <section class="band" id="team"><div class="in"><h2>الفريق</h2><p class="lead">دور واضح لكل عضوة في المجتمع.</p><div class="pr0"><div class="av" id="av0"></div><div><h3>الأستاذة وفاء سعيد الزهراني</h3><p>مديرة المدرسة، الإشراف والدعم</p></div></div><div id="teamList"></div></div></section>
 <section class="band" id="courses"><div class="in"><h2>الدورات التدريبية</h2><p class="lead">دورات كل معلمة في 1448هـ وشهاداتها.</p><div><a class="tcr" href="#training-courses" data-tc="0"><div><h3>عبير مساعد الزهراني</h3><p>معلمة الأحياء</p></div><div class="tcn"><b>11 دورة</b><b>141 ساعة</b></div><i>افتحي الدورات</i></a><a class="tcr" href="#training-courses" data-tc="1"><div><h3>خولة علي الزهراني</h3><p>معلمة الكيمياء</p></div><div class="tcn"><span>بانتظار الشهادات</span></div><i>افتحي الصفحة</i></a><a class="tcr" href="#training-courses" data-tc="2"><div><h3>وفاء علي العامري</h3><p>معلمة الفيزياء</p></div><div class="tcn"><b>5 دورات</b><b>202 ساعة</b></div><i>افتحي الدورات</i></a><a class="tcr" href="#training-courses" data-tc="3"><div><h3>منال جمعان الزهراني</h3><p>معلمة الكيمياء والعلوم</p></div><div class="tcn"><b>14 دورة</b><b>72 ساعة</b></div><i>افتحي الدورات</i></a></div></div></section>
 
@@ -586,7 +607,7 @@ html .rp .sg img.sgi{height:58px;max-width:160px;object-fit:contain;margin-top:6
 <h2>ما يُبنى على النتائج (مقترح)</h2><ul><li>ورشة في الفصل الثاني عن <b>التدريس المتمايز ومراعاة الفروق الفردية</b>.</li><li><b>تدريب الأقران والتوأمة المهنية</b> لدعم حاجات وفاء الكبيرة من زميلاتها اللاتي حددنها حاجة قليلة، مثل التعلم النشط وطرح الأسئلة الصفية وتحليل النتائج والخطط العلاجية والتجارب العملية.</li><li>لقاء أو قراءة موجهة عن <b>البحث الإجرائي</b>، وهو حاجة متوسطة عند عبير وخولة.</li><li>الاستفادة من الخبرات المعروضة: أوراق العمل الداعمة للفهم والاستقصاء (منال)، وإدارة المشاريع التعليمية والاستراتيجيات المتنوعة (وفاء).</li></ul><p class="src" style="margin-top:22px">البيانات منقولة من الإجابات المرسلة عبر الاستبانة الإلكترونية في المنصة.</p></article><!--/REP-->
 <footer><div class="in"><div><strong>أثر</strong><p>متوسطة وثانوية الغبشة، 1448هـ</p></div></div></footer>
 <dialog id="lib" aria-label="التقارير والأقسام"><div class="lh"><i class="grab"></i><div><h2>التقارير</h2><button class="x pr">إغلاق</button></div><label class="sr" for="q">ابحثي في التقارير</label><input id="q" type="search" placeholder="ابحثي باسم التقرير أو رقم الأسبوع" autocomplete="off"></div>
-<div class="lb"><nav class="sx1" aria-label="الأقسام"><a href="#fields">التخصصات</a><a href="#about">المجتمع</a><a href="#goals">الأهداف</a><a href="#impact">الأثر</a><a href="#plan">الخطة</a><a href="#team">الفريق</a><a href="#courses">الدورات</a></nav><div id="ls"></div><p id="none" hidden>لا يوجد تقرير بهذا الاسم. جرّبي كلمة أقصر أو رقم الأسبوع.</p></div></dialog>
+<div class="lb"><nav class="sx1" aria-label="الأقسام"><a href="#fields">التخصصات</a><a href="#about">المجتمع</a><a href="#goals">الأهداف</a><a href="#impact">الأثر</a><a href="#plan">الخطة</a><a href="#hub">الأنشطة</a><a href="#team">الفريق</a><a href="#courses">الدورات</a></nav><div id="ls"></div><p id="none" hidden>لا يوجد تقرير بهذا الاسم. جرّبي كلمة أقصر أو رقم الأسبوع.</p></div></dialog>
 <script>/* رسوم مسطحة ثنائية الأبعاد بلوحة المنصة: لكل رسم طبقات تتحرك بها GSAP */
 const ILL=(()=>{
 const K='#2c3a50',T='#19b5ae',D='#0a7f7d',M='#c9efe2',M2='#8fdcc4',S='#c6e4f8',S2='#93c9ef',L='#dcd4f7',L2='#b9a9ee',B='#f6ecdd',B2='#ecd3ad',W='#fff';
@@ -686,6 +707,17 @@ $('sw').onclick=async e=>{const b=e.target.closest('button');if(!b)return;try{aw
 /* مكتبة التقارير */
 const G=[['لقاءات ومحاضر',[['plan-roles','وضع الخطة وتوزيع الأدوار',2],['plan-roles-2','إعادة توزيع الأدوار',14],['best-practices','أفضل الممارسات والتجارب الناجحة',16],['closing-meeting','الاجتماع الختامي',18]]],['ورش وتدريب',[['ai-workshop','ورشة أدوات الذكاء الاصطناعي',3],['peer-training','تدريب الأقران: التعلم النشط',10],['qiyas-workshop','ورشة القدرات الكمية',11],['training-courses','الدورات التدريبية',0]]],['قراءة موجهة',[['reading-1','مهارات طرح الأسئلة الصفية',5],['attendance-1','كشف حضور القراءة الأولى',5],['reading-2','تنويع أساليب التدريس والفروق الفردية',13],['reading-3','التغذية الراجعة الفعالة والتقويم البنائي',16]]],['زيارات ومشاركات',[['visit-1','الزيارة التبادلية الأولى',4],['visit-2','الزيارة التبادلية الثانية',6],['visit-3','الزيارة التبادلية الثالثة',8],['visit-4','الزيارة التبادلية الرابعة',9],['visit-5','الزيارة التبادلية الخامسة',15],['visit-form','استمارة الزيارة، فارغة',12],['conferences-visits','المؤتمرات والورش والزيارات',0]]],['استراتيجيات وبيانات',[['needs-survey','استبانة الاحتياجات التدريبية',1],['survey-results','نتائج استبانة الاحتياجات التدريبية',1],['support-plans','الخطط العلاجية والإثرائية',7],['reading-comprehension','تطبيق الفهم القرائي',15],['goal-report','قياس تحقق الهدف الذكي',17]]]];
 const all=G.flatMap(g=>g[1]),wait=id=>/\((يُضاف|يُكتب|تُكتب)\)|يُكتب من|يُضاف تقرير|تُكتب في الاجتماع/.test($(id)?.textContent||'');
+/* أيقونات أنشطة المجتمع بعد الخطة */
+{const HI={conf:'<path d="M14 3.5a3.2 3.2 0 0 1 3.2 3.2v5.1a3.2 3.2 0 0 1-6.4 0V6.7A3.2 3.2 0 0 1 14 3.5zM7.5 11.5a6.5 6.5 0 0 0 13 0M14 18v4.5M9 24.5h10"/>',
+ work:'<path d="M10.5 20.5h7M11.5 24.5h5M14 3.5a7.2 7.2 0 0 0-4.2 13V18h8.4v-1.5A7.2 7.2 0 0 0 14 3.5z"/>',
+ course:'<path d="M2.5 11 14 5.5 25.5 11 14 16.5zM7 13.5V19c2 2 4.5 3 7 3s5-1 7-3v-5.5M25.5 11v6.5"/>',
+ meet:'<circle cx="10" cy="9.5" r="3.6"/><circle cx="19.5" cy="9.5" r="3.6"/><path d="M3.5 22.5c.8-4.2 3.4-6.2 6.5-6.2s5.7 2 6.5 6.2M14.6 16.9c1.3-.4 2.8-.6 4.9-.6 3.1 0 5.7 2 6.5 6.2"/>',
+ visit:'<path d="M9.5 5H6v19.5h16V5h-3.5M10 3h8v4.2h-8zM10 15.5l3 3 5.2-6"/>',
+ read:'<path d="M14 7.5c-2.5-2-6-2.6-10-2.1v16.2c4-.5 7.5.1 10 2.1 2.5-2 6-2.6 10-2.1V5.4c-4-.5-7.5.1-10 2.1zM14 7.5v16"/>'};
+ const F=id=>all.find(r=>r[0]===id),wk=r=>r[2]?'الأسبوع '+r[2]:'';
+ const T=[['conf','المؤتمرات',['conferences-visits'],'mint'],['work','الورش',['ai-workshop','peer-training','qiyas-workshop'],'sky'],['course','الدورات',['training-courses'],'lav'],
+  ['meet','اللقاءات',['plan-roles','plan-roles-2','best-practices','goal-report','closing-meeting'],'bei'],['visit','الزيارات التبادلية',['visit-1','visit-2','visit-3','visit-4','visit-5'],'mint'],['read','القراءة الموجهة',['reading-1','reading-2','reading-3'],'sky']];
+ $('hubList').innerHTML=T.map(([ic,t,ids,c])=>{const rs=ids.map(F).filter(Boolean);return `<details class="hb ${c}"><summary><i>${ic==='conf'||ic==='work'||ic==='course'||ic==='meet'||ic==='visit'||ic==='read'?`<svg viewBox="0 0 28 28" aria-hidden="true">${HI[ic]}</svg>`:''}</i><span><b>${t}</b><small>${rs.length===1?'تقرير واحد':rs.length===2?'تقريران':rs.length+' تقارير'}</small></span><em aria-hidden="true"></em></summary><div>${rs.map(r=>`<a href="#${r[0]}"><span>${r[0]==='goal-report'?'قياس تحقق الهدف الذكي':r[1]}</span><small>${wk(r)}</small></a>`).join('')}</div></details>`}).join('')}
 $('ls').innerHTML=G.map(g=>`<section><h3>${g[0]}</h3>${g[1].map(r=>`<a href="#${r[0]}"><span>${r[1]}</span><small>${r[2]?'الأسبوع '+r[2]:''}${wait(r[0])?'<b>بانتظار الاستكمال</b>':''}</small></a>`).join('')}</section>`).join('');
 const lib=$('lib'),nz=s=>s.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ً-ْ]/g,'').toLowerCase();
 const look=()=>{const v=nz($('q').value.trim());let n=0;for(const s of $('ls').children){let k=0;for(const a of s.querySelectorAll('a')){const y=!v||nz(s.firstChild.textContent+' '+a.textContent).includes(v);a.hidden=!y;a.style.display=y?'':'none';k+=y}s.hidden=!k;n+=k}$('none').hidden=!!n};
@@ -831,7 +863,7 @@ const place={fields:[['arc',4,16,.5,120],['plus',90,72,.25,40]],about:[['ring',8
 for(const [id,list] of Object.entries(place)){const s=$(id);if(!s)continue;s.classList.add('flh');for(const [k,x,y,sp,sz] of (wide()?list:list.slice(0,1))){const i=document.createElement('i');i.className='fl';i.dataset.s=sp;i.setAttribute('aria-hidden','true');i.style.cssText=`left:${x}%;top:${y}%;width:${sz}px;height:${sz}px`;i.innerHTML=`<svg viewBox="0 0 100 100">${GL[k]}</svg>`;s.prepend(i)}}
 
 /* ===== الألوان التي تنتقل إليها الخلفية في كل مشهد ===== */
-const BG={fields:'#ffffff',about:'#f6ecdd',impact:'#eaf8f3',plan:'#ffffff',team:'#f1eefc',courses:'#ecf6fd',proof:'#ffffff'};
+const BG={fields:'#ffffff',about:'#f6ecdd',impact:'#eaf8f3',plan:'#ffffff',hub:'#ffffff',team:'#f1eefc',courses:'#ecf6fd',proof:'#ffffff'};
 
 /* ===== بناء الحركة المرتبطة بالتمرير ===== */
 let ctx=null;
