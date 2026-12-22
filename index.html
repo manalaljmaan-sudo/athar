@@ -309,6 +309,25 @@ html.still *,html.still *::before,html.still *::after{animation:none!important;t
  @media(prefers-reduced-motion:reduce){html .rp[data-k=close] .cover::before{animation:none}}
  html.still .rp[data-k=close] .cover::before{animation:none}
 }
+
+/* ===== رحلة أثر: مشهد سينمائي يتحكم فيه التمرير ===== */
+#story{position:relative;height:620svh;--top:var(--hd)}
+.sty-pin{position:sticky;top:var(--top);height:calc(100svh - var(--top));overflow:hidden}
+.sty-gl{position:absolute;inset:0;background:radial-gradient(70% 60% at 20% 20%,#e3f2fc,rgba(227,242,252,0) 70%),radial-gradient(60% 60% at 80% 80%,#e5f6ef,rgba(229,246,239,0) 70%),#f8fbfd}
+.sty-gl canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sty-cs{list-style:none;margin:0;padding:0;position:absolute;inset-inline-start:var(--g);bottom:clamp(28px,8svh,90px);width:min(440px,calc(100% - 2*var(--g)));pointer-events:none}
+.sty-c{position:absolute;bottom:0;inset-inline:0;opacity:0;transform:translateY(18px);transition:opacity .6s var(--out),transform .8s var(--out)}
+.sty-c.on{opacity:1;transform:none}
+.sty-c b{display:block;font:600 clamp(40px,6.4vw,88px)/1.1 "Readex Pro",Tahoma,sans-serif;color:var(--ink);margin-bottom:12px}
+.sty-c p{font-size:clamp(17px,1.6vw,21px);line-height:1.8;color:#3d4e63;max-width:32ch;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:10px 16px;border-radius:16px;margin-inline-start:-16px}
+.sty-c:last-child b{color:var(--teal)}
+@media(max-width:900px){#story{height:520svh;--top:calc(var(--hd) + 48px)}.sty-cs{bottom:22px}.sty-c b{font-size:44px}.sty-c p{font-size:16px}}
+/* بديل ثابت دون WebGL أو مع تقليل الحركة */
+#story.sty-flat{height:auto;padding:clamp(56px,8vw,96px) var(--g)}
+.sty-flat .sty-pin{position:static;height:auto;overflow:visible}.sty-flat .sty-gl{display:none}
+.sty-flat .sty-cs{position:static;width:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:22px;max-width:1200px;margin:0 auto}
+.sty-flat .sty-c{position:static;opacity:1;transform:none}.sty-flat .sty-c b{font-size:30px}.sty-flat .sty-c p{background:none;padding:0;margin:0}
+.rpv #story{display:none}
 </style>
 </head>
 <body>
@@ -328,6 +347,16 @@ html.still *,html.still *::before,html.still *::after{animation:none!important;t
 <div class="go"><a class="btn" href="#plan">خطة الفصل</a><button class="btn alt" data-lib aria-haspopup="dialog">كل التقارير</button></div></div>
 <a class="now" id="now" href="#plan"><span></span><b></b><i>افتحي النشاط</i></a>
 </section>
+<section id="story" aria-label="رحلة أثر"><div class="sty-pin"><div class="sty-gl"></div><ol class="sty-cs">
+<li class="sty-c" data-at="0"><b>المعرفة</b><p>تبدأ الرحلة بالمعرفة: قراءات موجهة وأسئلة نتعلم منها معًا.</p></li>
+<li class="sty-c" data-at="1.2"><b>التعاون</b><p>تترابط الخبرات كما تترابط الذرات: لقاءات، وزيارات تبادلية، وتدريب أقران.</p></li>
+<li class="sty-c" data-at="2.2"><b>التطبيق</b><p>ثلاثة تخصصات، وكل معلمة تنقل ما تعلّمته إلى صفها.</p></li>
+<li class="sty-c" data-at="3.2"><b>الكيمياء</b><p>ذرات وروابط وتفاعلات، من النموذج إلى المختبر.</p></li>
+<li class="sty-c" data-at="4.2"><b>الفيزياء</b><p>موجات وطاقة وحركة تفسّر ما حولنا.</p></li>
+<li class="sty-c" data-at="5.2"><b>الأحياء</b><p>خلايا وأنظمة حية، من الجزيء إلى البيئة.</p></li>
+<li class="sty-c" data-at="6.4"><b>الإنجاز</b><p>تجتمع الممارسات في شبكة واحدة، وترتفع نسبة المتقنات.</p></li>
+<li class="sty-c" data-at="8.6"><b>أثر</b><p>ثلاثة تخصصات، وفريق واحد… نصنع أثرًا في تعليم العلوم.</p></li>
+</ol></div></section>
 <section class="band" id="fields"><div class="in"><h2>تخصصاتنا</h2><p class="lead">تعمل معلمات الكيمياء والفيزياء والأحياء بخطة مشتركة، ويتبادلن الزيارات والخبرات بين التخصصات.</p><div class="fxw"><div id="fieldList"></div><div class="fx3" id="fx3"><div class="fxi" id="fxi" aria-hidden="true"></div><span class="fxn" id="fxn" aria-hidden="true">01</span><span class="fxh" aria-hidden="true">اسحبي لتدوير النموذج</span></div></div></div></section>
 <section class="band" id="about"><div class="in"><h2 class="sr">عن المجتمع</h2><div class="vsw"><p class="vs1">مجتمع مهني علمي متعاون يصنع تعلّمًا عميقًا ونواتج متميزة.</p><svg id="grow" viewBox="0 0 420 370" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M210 352C205 300 220 250 210 190" stroke="#0a7f7d" stroke-width="5"/><path d="M210 352C180 340 160 345 140 354M210 352C240 340 262 344 282 354" stroke="#cfae7e" stroke-width="3"/><path d="M210 190C170 170 120 150 92 112" stroke="#5cb99d" stroke-width="4"/><path d="M210 190C250 165 300 140 328 102" stroke="#629fce" stroke-width="4"/><path d="M210 190C212 140 205 90 210 42" stroke="#8d7bcf" stroke-width="4"/><path d="M150 160C140 130 120 120 104 124M268 156C282 128 300 122 318 128M208 110C190 92 176 86 164 88" stroke="#19b5ae" stroke-width="2.4"/><path d="M92 112C130 40 170 30 210 42M328 102C300 36 250 30 210 42M92 112C160 150 260 150 328 102" stroke="#2c3a50" stroke-width="1.6" stroke-dasharray="1 7" opacity=".55"/></g><circle cx="210" cy="190" r="11" fill="#ecd3ad"/><circle cx="92" cy="112" r="15" fill="#8fdcc4"/><circle cx="328" cy="102" r="15" fill="#93c9ef"/><circle cx="210" cy="42" r="15" fill="#b9a9ee"/><circle cx="104" cy="124" r="5" fill="#19b5ae"/><circle cx="318" cy="128" r="5" fill="#19b5ae"/><circle cx="164" cy="88" r="5" fill="#19b5ae"/><circle cx="140" cy="354" r="4" fill="#cfae7e"/><circle cx="282" cy="354" r="4" fill="#cfae7e"/></svg></div>
 <div class="ab"><div><h3>رسالتنا</h3><p>تطوير الممارسات التدريسية لمعلمات العلوم عبر العمل الجماعي، وتحليل البيانات، وتبادل الخبرات؛ لرفع مستوى تحصيل الطالبات ومهاراتهن العلمية.</p><p class="vals">التعاون، المسؤولية المشتركة، التأمل، التعلم المستمر، التركيز على الطالبة</p></div>
@@ -1190,6 +1219,158 @@ async function fields(){
 /* تحميل كسول: المشهد الرئيسي فورًا، ومشهد التخصصات حين يقترب على الشاشات الواسعة فقط */
 if(canGL&&!lowEnd){const fx=document.getElementById('fx3');
  if(fx){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();fields().catch(e=>console.warn('fields3d',e))}},{rootMargin:'60% 0px'});io.observe(fx.closest('section')||fx)}}
+</script>
+<script>/* رحلة أثر: مشهد سينمائي يتحكم فيه التمرير — Three.js + GLSL + GSAP ScrollTrigger */
+(()=>{
+const S=document.getElementById('story');if(!S)return;
+const A=window.athar||{calm:()=>false},R=document.documentElement;
+const canGL=(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch{return false}})();
+if(!canGL||(window.athar&&window.athar.calm())||!window.gsap||!window.ScrollTrigger||(navigator.deviceMemory||8)<2){S.classList.add('sty-flat');return}
+const mob=()=>innerWidth<=900;
+let started=false;
+const io=new IntersectionObserver(e=>{if(e[0].isIntersecting&&!started){started=true;io.disconnect();boot().catch(err=>{console.warn('story',err);S.classList.add('sty-flat')})}},{rootMargin:'100% 0px'});io.observe(S);
+
+async function boot(){
+ const THREE=await import('./js/three.min.js');
+ const box=S.querySelector('.sty-gl'),cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');box.append(cv);
+ const r=new THREE.WebGLRenderer({canvas:cv,antialias:false,alpha:true,powerPreference:'high-performance'});
+ r.setPixelRatio(Math.min(mob()?1.5:1.75,devicePixelRatio||1));
+ const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(42,1,.1,120);
+ /* ===== الطبقة الخلفية: تدرج ضوئي متحرك بالشيدر ===== */
+ const bgU={uT:{value:0},uP:{value:0},uA:{value:1}};
+ const bg=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:bgU,depthWrite:false,depthTest:false,
+  vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
+  fragmentShader:`precision highp float;varying vec2 v;uniform float uT,uP,uA;
+  vec3 mint=vec3(.788,.937,.886),sky=vec3(.776,.894,.973),lav=vec3(.863,.831,.969),bei=vec3(.965,.925,.867),base=vec3(.973,.984,.992);
+  float blob(vec2 p,vec2 c,float r){return 1.-smoothstep(0.,r,length(p-c));}
+  void main(){vec2 p=v;float t=uT*.05;
+   vec3 c=base;
+   c=mix(c,sky,.85*blob(p,vec2(.2+.1*sin(t+uP),.8+.08*cos(t*1.3)),.75));
+   c=mix(c,lav,.75*blob(p,vec2(.85-.1*uP*.2,.6+.1*sin(t*.9+uP)),.7));
+   c=mix(c,mint,.8*blob(p,vec2(.3+.15*uP*.25,.15+.08*sin(t*1.1)),.7));
+   c=mix(c,bei,.6*blob(p,vec2(.9,.05+.05*uP*.2),.55)*smoothstep(3.,4.,uP));
+   float w=sin((p.x*7.+p.y*3.)-uT*.6+uP*2.)*.5+.5;c+=vec3(.02,.04,.04)*w*smoothstep(1.5,2.5,uP)*(1.-smoothstep(3.5,4.,uP));
+   gl_FragColor=vec4(c,uA);}`}));
+ bg.frustumCulled=false;bg.renderOrder=-10;scene.add(bg);
+
+ /* ===== الأشكال الخمسة لكل جسيم ===== */
+ const N=mob()?3200:8000;let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+ const g=(n=1)=>{let s=0;for(let i=0;i<n;i++)s+=rnd();return s/n*2-1};
+ const P=[0,1,2,3,4].map(()=>new Float32Array(N*3)),col=new Float32Array(N*3),seed=new Float32Array(N),grp=new Float32Array(N);
+ const C=[new THREE.Color(0x0a7f7d),new THREE.Color(0x4f95cc),new THREE.Color(0x8068c9),new THREE.Color(0x2c3a50),new THREE.Color(0x19b5ae)];
+ const sph=(a,i,cx,cy,cz,R,shell=.75)=>{const u=g(),t=rnd()*6.2832,s=Math.sqrt(1-u*u),q=shell+rnd()*(1-shell);a[i*3]=cx+s*Math.cos(t)*R*q;a[i*3+1]=cy+u*R*q;a[i*3+2]=cz+s*Math.sin(t)*R*q};
+ /* 0 سحابة المعرفة */
+ for(let i=0;i<N;i++){const R=4+rnd()*9;sph(P[0],i,0,0,-2,R,0)}
+ /* 1 جزيء: حلقة سداسية وفروع */
+ const AT=[];for(let k=0;k<6;k++){const t=k/6*6.2832+.52;AT.push([Math.cos(t)*1.6,Math.sin(t)*1.6,0])}
+ for(let k=0;k<6;k++){const t=k/6*6.2832+.52;AT.push([Math.cos(t)*3,Math.sin(t)*3,(k%2?.6:-.6)])}
+ AT.push([4.2,1.6,.3],[-4.2,-1.6,-.3]);
+ const BD=[];for(let k=0;k<6;k++){BD.push([k,(k+1)%6],[k,k+6])}BD.push([6,12],[9,13]);
+ for(let i=0;i<N;i++){if(i<AT.length){P[1].set(AT[i],i*3);continue}
+  if(rnd()<.2){const [a,b]=BD[i%BD.length],f=rnd();for(let d=0;d<3;d++)P[1][i*3+d]=AT[a][d]+(AT[b][d]-AT[a][d])*f+g()*.05}
+  else{const k=i%AT.length,R=k<6?.55:k<12?.4:.32;sph(P[1],i,...AT[k],R,.55)}}
+ /* 2 ثلاثة تخصصات: كيمياء يمينًا، فيزياء في العمق، أحياء يسارًا */
+ const CH=[7,0,0],PH=[0,0,-9],BI=[-7,0,0];
+ for(let i=0;i<N;i++){const k=i%3;grp[i]=k;
+  if(k===0){const a=AT[i%AT.length];if(rnd()<.85){const R=(i%AT.length)<6?.35:.26;sph(P[2],i,CH[0]+a[0]*.6,CH[1]+a[1]*.6,CH[2]+a[2]*.6,R,.5)}else{const [a1,b1]=BD[i%BD.length],f=rnd();for(let d=0;d<3;d++)P[2][i*3+d]=CH[d]+(AT[a1][d]+(AT[b1][d]-AT[a1][d])*f)*.6}}
+  else if(k===1){const x=g()*5,z=g()*5;P[2][i*3]=PH[0]+x;P[2][i*3+2]=PH[2]+z;P[2][i*3+1]=PH[1]+Math.sin(Math.hypot(x,z)*2.2)*.35}
+  else{const u=rnd();if(u<.55)sph(P[2],i,BI[0],BI[1],BI[2],2.6,.94);else if(u<.8)sph(P[2],i,BI[0]+.4,BI[1]+.2,BI[2],.9,.2);else{sph(P[2],i,BI[0]+g()*1.5,BI[1]+g()*1.5,BI[2]+g()*1.5,.18,0)}}}
+ /* 3 شبكة مترابطة */
+ const NK=mob()?26:40,ND=[];for(let k=0;k<NK;k++){const u=k/(NK-1)*2-1,t=k*2.39996,s=Math.sqrt(1-u*u),R=5.2;ND.push([s*Math.cos(t)*R,u*R*.8,s*Math.sin(t)*R])}
+ const NE=[];for(let a=0;a<NK;a++){const d=ND.map((p,b)=>[b,Math.hypot(p[0]-ND[a][0],p[1]-ND[a][1],p[2]-ND[a][2])]).filter(x=>x[0]!==a).sort((x,y)=>x[1]-y[1]);for(const [b] of d.slice(0,3))if(a<b)NE.push([a,b])}
+ for(let i=0;i<N;i++){if(i<NK){P[3].set(ND[i],i*3);continue}
+  if(rnd()<.35){const [a,b]=NE[i%NE.length],f=rnd();for(let d=0;d<3;d++)P[3][i*3+d]=ND[a][d]+(ND[b][d]-ND[a][d])*f}else sph(P[3],i,...ND[i%NK],.32,0)}
+ /* 4 شعار أثر: ثلاث حلقات */
+ for(let i=0;i<N;i++){const u=rnd(),z=g()*.12;let R,t;
+  if(u<.45){R=5.4+g()*.1;t=rnd()*6.2832}else if(u<.85){R=3.5+g()*.1;t=.9+rnd()*6.2832*.74}else{R=Math.sqrt(rnd())*1.35;t=rnd()*6.2832}
+  P[4][i*3]=Math.cos(t)*R;P[4][i*3+1]=Math.sin(t)*R;P[4][i*3+2]=z}
+ for(let i=0;i<N;i++){seed[i]=rnd();const k=grp[i];const c=i<AT.length?C[3]:(rnd()<.12?C[4]:C[k]);col.set([c.r,c.g,c.b],i*3)}
+
+ const U={uP:{value:0},uT:{value:0},uPx:{value:r.getPixelRatio()},uF:{value:13},uS:{value:mob()?1.15:1},uM:{value:new THREE.Vector2()}};
+ const VS=`attribute vec3 p0,p1,p2,p3,p4;attribute vec3 c;attribute float sd;uniform float uP,uT,uPx,uF,uS;uniform vec2 uM;varying vec3 vC;varying float vA,vB;
+ vec3 at(float k){return k<.5?p0:k<1.5?p1:k<2.5?p2:k<3.5?p3:p4;}
+ void main(){float k=floor(min(uP,3.999)),f=uP-k;float e=smoothstep(0.,1.,clamp((f-.3-.15*sd)/.55,0.,1.));
+  vec3 a=at(k),b=at(k+1.);vec3 q=mix(a,b,e);
+  float tr=sin(e*3.14159);/* تشويه أثناء الانتقال */
+  q+=tr*vec3(sin(sd*40.+uT),cos(sd*31.+uT*.8),sin(sd*17.+uT*1.2))*(1.2+sd);
+  q+=vec3(sin(uT*.7+sd*20.),cos(uT*.6+sd*13.),sin(uT*.5+sd*7.))*.04;
+  /* موجة طاقة تمر عبر المشهد */
+  float w=sin(length(q.xy)*1.6-uT*2.2);q.z+=w*.06*smoothstep(2.5,3.,uP);
+  vec4 mv=modelViewMatrix*vec4(q,1.);float d=-mv.z;
+  float dof=abs(d-uF)/uF;vB=clamp(dof*1.6,0.,1.);
+  gl_PointSize=uPx*uS*(2.2+sd*2.4)*(1.+vB*3.5)*(14./d);
+  gl_Position=projectionMatrix*mv;vC=c;vA=(.95-vB*.75)*(.55+.45*smoothstep(0.,1.,1.-tr*.6));}`;
+ const FS=`precision highp float;varying vec3 vC;varying float vA,vB;void main(){vec2 p=gl_PointCoord-.5;float r=length(p);if(r>.5)discard;
+  float core=1.-smoothstep(.5*(.2+vB*.6),.5,r);float glow=exp(-r*r*18.);
+  gl_FragColor=vec4(vC*(.9+glow*.35),vA*mix(core,glow,.35));}`;
+ const geo=new THREE.BufferGeometry();P.forEach((a,i)=>geo.setAttribute('p'+i,new THREE.BufferAttribute(a,3)));
+ geo.setAttribute('position',new THREE.BufferAttribute(P[0],3));geo.setAttribute('c',new THREE.BufferAttribute(col,3));geo.setAttribute('sd',new THREE.BufferAttribute(seed,1));
+ const mat=new THREE.ShaderMaterial({uniforms:U,vertexShader:VS,fragmentShader:FS,transparent:true,depthWrite:false});
+ const pts=new THREE.Points(geo,mat);pts.frustumCulled=false;scene.add(pts);
+ /* الروابط: تقرأ مواضعها من الجسيمات نفسها */
+ const links=(pairs,uL)=>{const n=pairs.length*2,lg=new THREE.BufferGeometry(),L=[0,1,2,3,4].map(()=>new Float32Array(n*3)),sdd=new Float32Array(n);
+  pairs.forEach(([a,b],j)=>[a,b].forEach((x,h)=>{const v=j*2+h;for(let s=0;s<5;s++)for(let d=0;d<3;d++)L[s][v*3+d]=P[s][x*3+d];sdd[v]=seed[x]}));
+  L.forEach((a,i)=>lg.setAttribute('p'+i,new THREE.BufferAttribute(a,3)));lg.setAttribute('position',new THREE.BufferAttribute(L[0],3));lg.setAttribute('sd',new THREE.BufferAttribute(sdd,1));lg.setAttribute('c',new THREE.BufferAttribute(new Float32Array(n*3),3));
+  const m=new THREE.ShaderMaterial({uniforms:{...U,uL},transparent:true,depthWrite:false,
+   vertexShader:VS.replace('gl_PointSize','float _ps').replace('void main(){','varying float vL;void main(){'),
+   fragmentShader:'precision highp float;uniform float uL;varying float vA;void main(){gl_FragColor=vec4(.1,.5,.5,uL*.55);}'});
+  const o=new THREE.LineSegments(lg,m);o.frustumCulled=false;scene.add(o);return o};
+ const uL1={value:0},uL3={value:0};links(BD,uL1);links(NE,uL3);
+ /* الطبقة الأمامية: جسيمات قريبة كبيرة تتحرك أسرع (عمق وبؤرة) */
+ const NF=mob()?40:90,fp=new Float32Array(NF*3),fs=new Float32Array(NF);for(let i=0;i<NF;i++){fp[i*3]=g()*14;fp[i*3+1]=g()*9;fp[i*3+2]=4+rnd()*8;fs[i]=rnd()}
+ const fg=new THREE.BufferGeometry();fg.setAttribute('position',new THREE.BufferAttribute(fp,3));fg.setAttribute('sd',new THREE.BufferAttribute(fs,1));
+ const FU={uT:U.uT,uPx:U.uPx,uP:U.uP};
+ const fgm=new THREE.ShaderMaterial({uniforms:FU,transparent:true,depthWrite:false,
+  vertexShader:'attribute float sd;uniform float uT,uPx,uP;varying float vS;void main(){vec3 q=position;q.y+=sin(uT*.3+sd*9.)*.3;q.x+=cos(uT*.2+sd*7.)*.3;vec4 mv=modelViewMatrix*vec4(q,1.);gl_PointSize=uPx*(30.+sd*60.)*(6./max(1.,-mv.z));vS=sd;gl_Position=projectionMatrix*mv;}',
+  fragmentShader:'precision highp float;varying float vS;void main(){float r=length(gl_PointCoord-.5);float a=1.-smoothstep(0.,.5,r);vec3 c=mix(vec3(.1,.71,.68),vec3(.55,.48,.81),vS);gl_FragColor=vec4(c,a*.13);}'});
+ const fgp=new THREE.Points(fg,fgm);fgp.frustumCulled=false;
+ const fgGroup=new THREE.Group();fgGroup.add(fgp);scene.add(fgGroup);
+
+ /* ===== الكاميرا: مسار يتحكم فيه التمرير ===== */
+ const K={p:0,x:0,y:0,z:22,tx:0,ty:0,tz:-2,rz:0,f:20};
+ const look=new THREE.Vector3();
+ const st={p:0};
+ const tl=gsap.timeline({paused:true,defaults:{ease:'sine.inOut',duration:1}});
+ tl.to(K,{p:1,z:12,tz:0,f:12,rz:.06})                             /* تتشكل الجزيئات وتقترب الكاميرا */
+   .to(K,{p:1.25,z:9,x:2,y:1,f:9,rz:-.04},'>')                    /* تظهر الروابط */
+   .to(K,{p:2,z:16,x:0,y:2,tx:0,ty:0,tz:-3,f:16,rz:0},'>')        /* تنقسم إلى ثلاثة تخصصات */
+   .to(K,{x:7.6,y:1.2,z:8,tx:7,ty:0,tz:0,f:8},'>')            /* الكيمياء */
+   .to(K,{x:1.2,y:4.2,z:-1,tx:0,ty:-.3,tz:-9,f:9},'>')            /* الفيزياء */
+   .to(K,{x:-7.6,y:1,z:9,tx:-7,ty:0,tz:0,f:9},'>')            /* الأحياء */
+   .to(K,{p:3,x:0,y:0,z:17,tx:0,ty:0,tz:0,f:17,rz:.05},'>')       /* تتجمع في شبكة */
+   .to(K,{p:3.25,z:15,rz:-.03},'>')
+   .to(K,{p:4,z:15,x:0,y:0,f:15,rz:0},'>')                        /* أثر */
+   .to(K,{z:14},'>');
+ const D=tl.duration();
+ const caps=[...S.querySelectorAll('.sty-c')],marks=caps.map(c=>+c.dataset.at);
+ let target=0,shown=-1,raf=0,last=0,vis=true;
+ const setCap=p=>{let k=0;marks.forEach((m,i)=>{if(p>=m-.02)k=i});if(k!==shown){shown=k;caps.forEach((c,i)=>c.classList.toggle('on',i===k));S.style.setProperty('--sk',k)}};
+ /* مؤشر الفأرة: إزاحة خفيفة للكاميرا */
+ const M={x:0,y:0,sx:0,sy:0};if(matchMedia('(hover:hover) and (pointer:fine)').matches)addEventListener('pointermove',e=>{M.x=e.clientX/innerWidth-.5;M.y=e.clientY/innerHeight-.5},{passive:true});
+ const size=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<.8?58:42;cam.updateProjectionMatrix()};
+ new ResizeObserver(size).observe(box);size();
+
+ const frame=t=>{raf=0;const dt=Math.min(.05,(t-(last||t))/1000);last=t;
+  const calm=A.calm();st.p+=(target-st.p)*(calm?1:Math.min(1,dt*5));
+  tl.progress(st.p);
+  if(!calm)U.uT.value+=dt;bgU.uT.value=U.uT.value;
+  M.sx+=(M.x-M.sx)*.05;M.sy+=(M.y-M.sy)*.05;
+  U.uP.value=K.p;bgU.uP.value=K.p;
+  uL1.value=Math.max(0,1-Math.abs(K.p-1.2)*3.2);uL3.value=Math.max(0,1-Math.abs(K.p-3.15)*3.5);
+  const zf=mob()?1.6:1,ox=mob()?0:2.4,oy=mob()?-1.6:0;cam.position.set(K.tx+(K.x-K.tx)*zf+ox+M.sx*1.6,K.ty+(K.y-K.ty)*zf+oy-M.sy*1.1,K.tz+(K.z-K.tz)*zf);look.set(K.tx+ox,K.ty+oy,K.tz);U.uF.value=K.f*zf;cam.lookAt(look);cam.rotation.z+=K.rz;
+  fgGroup.position.set(-M.sx*2.5-K.x*.35,M.sy*1.6-K.y*.35,-(K.z-12)*.6);/* الطبقة الأمامية أسرع */
+  pts.rotation.y=K.p>=3.2?Math.sin(U.uT.value*.15)*.15:0;
+  setCap(st.p*D);
+  r.render(scene,cam);
+  if(vis&&!document.hidden&&(Math.abs(target-st.p)>.0005||!calm))raf=requestAnimationFrame(frame)};
+ function go(){if(!raf&&vis)raf=requestAnimationFrame(frame)}
+ /* علامات الشروح على محور الخط الزمني */
+ addEventListener('athar-motion',go);document.addEventListener('visibilitychange',go);
+ ScrollTrigger.create({trigger:S,start:'top top',end:'bottom bottom',onUpdate:s=>{target=s.progress;go()},onRefresh:s=>{target=s.progress;go()}});
+ new IntersectionObserver(e=>{vis=e[0].isIntersecting;go()},{rootMargin:'40px'}).observe(box);
+ S.classList.add('sty-on');go();ScrollTrigger.refresh();
+}
+})();
 </script>
 <script>
 {
