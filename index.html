@@ -995,8 +995,10 @@ async function boot(){
  const FOG=new T.Color(0xe8f0f5);
  const scene=new T.Scene();scene.background=FOG.clone();scene.fog=new T.Fog(FOG.clone(),16,62);
  const cam=new T.PerspectiveCamera(36,1,.1,140);
- const pm=new T.PMREMGenerator(r);scene.environment=pm.fromScene(new T.RoomEnvironment(),.04).texture;scene.environmentIntensity=.55;
- scene.add(new T.HemisphereLight(0xf4f9ff,0xcfdbe4,1.25));
+ const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ /* أجهزة آبل تُظهر نقاطًا ملونة مع انعكاسات البيئة، فتُستبدل بإضاءة أقوى */
+ if(!iOS){const pm=new T.PMREMGenerator(r);scene.environment=pm.fromScene(new T.RoomEnvironment(),.04).texture;scene.environmentIntensity=.55}
+ scene.add(new T.HemisphereLight(0xf4f9ff,0xcfdbe4,iOS?1.9:1.25));
  const sun=new T.DirectionalLight(0xfff8ef,2.6);sun.position.set(-14,13,9);scene.add(sun);
  if(SH){sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=6;sun.shadow.bias=-.0005;Object.assign(sun.shadow.camera,{left:-12,right:12,top:12,bottom:-12,near:2,far:50})}
  let sd=3;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
@@ -1010,7 +1012,7 @@ async function boot(){
  const tp=tg.attributes.position,tc=new Float32Array(tp.count*3),cA=new T.Color(0xf7fbfd),cB=new T.Color(0xd3e2ec);
  for(let i=0;i<tp.count;i++){const x=tp.getX(i),z=tp.getZ(i),y=height(x,z);tp.setY(i,y);const k=Math.min(1,Math.max(0,.55-y*.18+(fbm(x*.3,z*.3)-.5)*.4));const c=cA.clone().lerp(cB,k);tc.set([c.r,c.g,c.b],i*3)}
  tg.setAttribute('color',new T.BufferAttribute(tc,3));tg.computeVertexNormals();
- const ground=new T.Mesh(tg,new T.MeshStandardMaterial({vertexColors:true,roughness:.93,metalness:0}));ground.receiveShadow=SH;scene.add(ground);
+ const ground=new T.Mesh(tg,new T.MeshStandardMaterial({vertexColors:true,roughness:1,metalness:0,envMapIntensity:0}));ground.receiveShadow=SH;scene.add(ground);
  const baseY=height(0,0);
  /* مجسم المختبر: المنصة وطاولة العمل والأدوات */
  const wide=()=>!mob();
