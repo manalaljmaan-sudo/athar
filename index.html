@@ -989,7 +989,7 @@ boot().catch(e=>{console.warn('gate',e);H.classList.remove('gate-on');H.classLis
 async function boot(){
  const T=await import('./js/three.min.js');
  const cv=document.createElement('canvas');cv.setAttribute('role','img');cv.setAttribute('aria-label','مجسم مختبر علوم على منصة بيضاء وسط أرض يغطيها الضباب: طاولة عمل ومجهر ودوارق وأنابيب اختبار وبندول ونبتة');box.append(cv);
- const r=new T.WebGLRenderer({canvas:cv,antialias:!mob(),powerPreference:'high-performance'});
+ const r=new T.WebGLRenderer({canvas:cv,antialias:!mob(),precision:'highp',powerPreference:'high-performance'});
  r.setPixelRatio(Math.min(mob()?1.4:1.6,devicePixelRatio||1));r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.NeutralToneMapping;r.toneMappingExposure=1.08;
  const SH=!mob();if(SH){r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap}
  const FOG=new T.Color(0xe8f0f5);
@@ -1079,6 +1079,7 @@ async function boot(){
  /* كرسي دائري */
  const stool=new T.Group();const seat=M(new T.CylinderGeometry(.32,.32,.08,32),teal);seat.position.y=.66;stool.add(seat);const sp=M(new T.CylinderGeometry(.04,.04,.6,12),white);sp.position.y=.33;stool.add(sp);const sb=M(new T.CylinderGeometry(.24,.24,.04,32),white);stool.add(sb);put(stool,.2,.04,.75,null);
  return {root,world,swing};})();
+ if(mob())LAB.root.traverse(o=>{if(o.isMesh&&o.material&&o.material.isMeshPhysicalMaterial){o.material.clearcoat=0;o.material.roughness=Math.max(o.material.roughness,.45)}});
  const S=1.75;LAB.root.scale.setScalar(S);LAB.root.position.y=baseY+.36*S;LAB.root.rotation.y=-.35;
  LAB.root.traverse(o=>{if(o.isMesh){o.castShadow=o.castShadow&&SH;o.receiveShadow=SH}});
  const Rd=3.4;
@@ -1097,8 +1098,9 @@ async function boot(){
  const mistTex=sp(.9),mists=[];
  for(let i=0;i<(mob()?10:18);i++){const m=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:mistTex,transparent:true,opacity:.55,depthWrite:false}));const a=rnd()*6.28,d=6+rnd()*20;m.position.set(Math.cos(a)*d,0,Math.sin(a)*d);m.position.y=height(m.position.x,m.position.z)+.6+rnd()*1.2;const s=8+rnd()*10;m.scale.set(s,s*.4,1);m.userData={a,d,v:(rnd()-.5)*.02};scene.add(m);mists.push(m)}
  const NP=mob()?500:1400,pp=new Float32Array(NP*3);for(let i=0;i<NP;i++){pp[i*3]=(rnd()-.5)*50;pp[i*3+1]=rnd()*14;pp[i*3+2]=(rnd()-.5)*50}
- const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(pp,3));
- const dust=new T.Points(pg,new T.PointsMaterial({map:sp(1),size:.12,transparent:true,opacity:.85,depthWrite:false,color:0xffffff}));scene.add(dust);
+ const pc=new Float32Array(NP*3),PAL=[0x19b5ae,0x7fe3da,0xa897ea,0x7fbde8,0x0a7f7d].map(h=>new T.Color(h));for(let i=0;i<NP;i++){const c=PAL[i%PAL.length];pc.set([c.r,c.g,c.b],i*3)}
+ const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(pp,3));pg.setAttribute('color',new T.BufferAttribute(pc,3));
+ const dust=new T.Points(pg,new T.PointsMaterial({map:sp(1),size:mob()?.16:.13,transparent:true,opacity:.9,depthWrite:false,vertexColors:true}));scene.add(dust);
  /* الكاميرا والتمرير */
  const st={p:0,t:0},K={x:0,y:0,z:0,lx:0,ly:0,lz:0};
  const path=p=>{/* 0: لقطة واسعة، 1: داخل المدخل */
