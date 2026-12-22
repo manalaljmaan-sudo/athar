@@ -348,6 +348,33 @@ html.still *,html.still *::before,html.still *::after{animation:none!important;t
 @media(hover:hover) and (pointer:fine){.hb summary:hover i{transform:scale(1.07) rotate(-4deg)}.hb a:hover{color:var(--teal)}}
 @media(max-width:900px){#hubList{grid-template-columns:minmax(0,1fr);gap:12px}.hb summary{min-height:84px;padding:16px 18px}.hb i{width:52px;height:52px}}
 @media(min-width:901px) and (max-width:1200px){#hubList{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ===== واجهة المختبر السينمائية ===== */
+.hero.gate-on,.hero.gate-pre{height:230svh;min-height:0;display:block;overflow:visible;background:#e8f0f5}
+.hero .hpin{position:relative;display:contents}
+.hero.gate-on .hpin{display:flex;flex-direction:column;justify-content:flex-end;position:sticky;top:var(--hd);height:calc(100svh - var(--hd));overflow:hidden}
+.gate{display:none}
+.gate-on .gate{display:block;position:absolute;inset:0}.gate canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gate-veil{display:none}.gate-on .gate-veil{display:block;position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:3}
+.gate-on .stage{display:none}
+.gate-on .copy{position:relative;z-index:2;width:min(640px,100%);margin:0;padding:0 var(--g) clamp(28px,6svh,64px)}
+.gate-on .copy::before{content:"";position:absolute;inset:-60px -40px -20px -40px;background:radial-gradient(60% 60% at 60% 60%,rgba(255,255,255,.75),rgba(255,255,255,0) 75%);z-index:-1;pointer-events:none}
+.gate-on .hero h1,.hero.gate-on h1{font-size:clamp(44px,5.6vw,88px)}
+.gate-on .now{position:absolute;z-index:2;bottom:clamp(28px,6svh,64px);inset-inline-end:var(--g);width:min(400px,calc(100% - 2*var(--g)));grid-template-columns:minmax(0,1fr);gap:4px;margin:0;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.gate-hint{display:none}
+.gate-on .gate-hint{display:flex;flex-direction:column;align-items:center;gap:10px;position:absolute;z-index:2;bottom:clamp(16px,3svh,30px);left:50%;transform:translateX(-50%);font-size:15px;color:#3d4e63}
+.gate-on .gate-hint::after{content:"";width:1.5px;height:38px;background:linear-gradient(var(--teal),rgba(10,127,125,0));animation:hint 2.2s var(--out) infinite}
+@keyframes hint{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:900px){
+ .hero.gate-on{height:200svh;padding-top:0}
+ .hero.gate-on .hpin{top:calc(var(--hd) + 48px);height:calc(100svh - var(--hd) - 48px)}
+ .gate-on .copy{padding-bottom:22px}.gate-on .copy::before{inset:-90px -20px -30px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.82) 45%)}
+ .gate-on .copy p{font-size:17px}.gate-on .go{margin-top:18px}
+ .gate-on .now{top:12px;bottom:auto;inset-inline:var(--g);width:auto;padding:10px 16px;gap:2px;border-radius:18px}.gate-on .now b{font-size:16px;line-height:1.5}.gate-on .now span{font-size:14px}
+ .gate-on .gate-hint{display:none}
+}
+.hero.gate-still{height:auto}.hero.gate-still .hpin{position:relative;top:0;height:calc(100svh - var(--hd))}
+@media(prefers-reduced-motion:reduce){.gate-on .gate-hint::after{animation:none}}
 </style>
 </head>
 <body>
@@ -360,13 +387,13 @@ html.still *,html.still *::before,html.still *::after{animation:none!important;t
 <button class="open pr" data-lib aria-haspopup="dialog"><svg class="ic" viewBox="0 0 28 28" aria-hidden="true"><path d="M5 7h18M5 14h18M5 21h11"/></svg>التقارير</button>
 </div><div id="prog"></div></header>
 <main id="top">
-<section class="hero">
-<div class="stage" id="stage"></div>
+<section class="hero"><div class="hpin">
+<div class="gate" id="gate"></div><div class="gate-veil" aria-hidden="true"></div><div class="stage" id="stage"></div>
 <div class="copy"><h1 aria-label="معلمات المواد العلمية"><span class="ln1"><span>معلمات</span></span><span class="ln1"><span>المواد العلمية</span></span></h1>
 <p>ثلاثة تخصصات وفريق واحد… نصنع أثرًا في تعليم العلوم</p><small>مجتمع التعلم المهني في متوسطة وثانوية الغبشة، 1448هـ</small>
 <div class="go"><a class="btn" href="#plan">خطة الفصل</a><button class="btn alt" data-lib aria-haspopup="dialog">كل التقارير</button></div></div>
 <a class="now" id="now" href="#plan"><span></span><b></b><i>افتحي النشاط</i></a>
-</section>
+<span class="gate-hint" aria-hidden="true">مرّري للدخول إلى المختبر</span></div></section>
 <section id="story" aria-label="رحلة أثر"><div class="sty-pin"><div class="sty-gl"></div><ol class="sty-cs">
 <li class="sty-c" data-at="0"><b>المعرفة</b><p>تبدأ الرحلة بالمعرفة: قراءات موجهة وأسئلة نتعلم منها معًا.</p></li>
 <li class="sty-c" data-at="1.2"><b>التعاون</b><p>تترابط الخبرات كما تترابط الذرات: لقاءات، وزيارات تبادلية، وتدريب أقران.</p></li>
@@ -950,126 +977,123 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.open
 }
 </script>
 
-<script type="module">/* مجسم مختبر ثلاثي الأبعاد في المشهد الرئيسي فقط، بمكتبة Three.js، يُحمَّل بعد ظهور الصفحة */
-const A=window.athar,fine=matchMedia('(hover:hover) and (pointer:fine)').matches,wide=()=>innerWidth>900;
+<script>/* واجهة المختبر: مختبر علوم في أرض بيضاء يغطيها الضباب، والتمرير يدخل بالكاميرا إليه */
+(()=>{
+const H=document.querySelector('.hero'),box=document.getElementById('gate');if(!H||!box)return;
+const A=window.athar||{calm:()=>false},mob=()=>innerWidth<=900;
 const canGL=(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch{return false}})();
-async function lab(){
- const T=await import('./js/three.min.js'),stage=document.getElementById('stage');
- const gl=document.createElement('canvas');gl.className='gl';gl.setAttribute('role','img');gl.setAttribute('aria-label','مجسم مختبر علوم ثلاثي الأبعاد على منصة بيضاء: طاولة عمل ومجهر ودوارق وأنابيب اختبار وبندول ونبتة، ويمكن تدويره بالسحب');stage.append(gl);
- const r=new T.WebGLRenderer({canvas:gl,antialias:true,alpha:true,powerPreference:'high-performance'});
- r.setPixelRatio(Math.min(wide()?1.75:1.5,devicePixelRatio||1));r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.NeutralToneMapping;r.toneMappingExposure=1.05;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;
- const scene=new T.Scene(),cam=new T.PerspectiveCamera(28,1,.1,80);
- const pm=new T.PMREMGenerator(r);scene.environment=pm.fromScene(new T.RoomEnvironment(),.04).texture;scene.environmentIntensity=.75;
- scene.add(new T.HemisphereLight(0xffffff,0xdbe7f0,1.1));
- const sun=new T.DirectionalLight(0xffffff,2.4);sun.position.set(5,9,6);sun.castShadow=true;sun.shadow.mapSize.set(wide()?2048:1024,wide()?2048:1024);sun.shadow.radius=5;sun.shadow.bias=-.0004;Object.assign(sun.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:30});scene.add(sun);
- /* المواد بلوحة المنصة */
- const P=(c,o={})=>new T.MeshPhysicalMaterial({color:c,roughness:.35,clearcoat:.6,clearcoatRoughness:.3,...o});
- const white=P(0xfbfdff,{roughness:.42}),pearl=P(0xeef4f8,{roughness:.5}),teal=P(0x19b5ae,{roughness:.3}),glow=new T.MeshBasicMaterial({color:0x7fe3da}),ink=P(0x2c3a50,{roughness:.45}),lavM=P(0xb9a9ee),skyM=P(0x93c9ef),mint=P(0x8fdcc4,{roughness:.55}),beige=P(0xecd3ad,{roughness:.5});
- const glass=P(0xffffff,{roughness:.05,transmission:wide()?.92:0,transparent:true,opacity:wide()?1:.32,thickness:.2,ior:1.4,clearcoat:1}),pane=P(0xd6ecfb,{roughness:.1,transparent:true,opacity:.28,side:T.DoubleSide,depthWrite:false});
- const liq=c=>P(c,{roughness:.15,transparent:true,opacity:.88,clearcoat:1});
- const M=(g,m,cast=true)=>{const o=new T.Mesh(g,m);o.castShadow=cast;o.receiveShadow=true;return o};
- const RB=(w,h,d,rad=.08,seg=4)=>new T.RoundedBoxGeometry(w,h,d,seg,rad);
- const root=new T.Group(),world=new T.Group();root.add(world);scene.add(root);
- const parts=[];/* كل قطعة تهبط في مكانها عند الدخول */
- const put=(o,x,y,z,tag)=>{o.position.set(x,y,z);o.userData.home=y;o.userData.tag=tag;world.add(o);parts.push(o);return o};
- /* المنصة */
- const base=M(RB(5.3,.36,4.3,.18,6),white);base.position.y=-.18;world.add(base);
- const rim=M(RB(5.36,.05,4.36,.025,2),glow,false);rim.position.y=-.33;world.add(rim);
- const floor=M(RB(4.9,.04,3.9,.02,2),pearl,false);floor.position.y=.02;world.add(floor);
- /* لوحان زجاجيان في الخلف */
- const p1=M(new T.BoxGeometry(4.9,2.6,.04),pane,false);p1.position.set(0,1.32,-1.95);world.add(p1);
- const p2=M(new T.BoxGeometry(.04,2.6,3.9),pane,false);p2.position.set(-2.45,1.32,0);world.add(p2);
- const f1=M(new T.BoxGeometry(4.9,.04,.06),teal,false);f1.position.set(0,2.62,-1.95);world.add(f1);
- /* رف على اللوح الخلفي وعليه قوارير */
- const shelf=new T.Group();shelf.add(M(RB(2.2,.08,.42,.03),white));
- [[-.75,lavM,.34],[-.25,skyM,.46],[.25,teal,.3],[.72,beige,.4]].forEach(([x,m,h])=>{const b=M(new T.CylinderGeometry(.1,.1,h,24),glass);b.position.set(x,h/2+.04,0);shelf.add(b);const l=M(new T.CylinderGeometry(.085,.085,h*.6,24),liq(m.color.getHex()));l.position.set(x,h*.3+.05,0);shelf.add(l);const c=M(new T.CylinderGeometry(.06,.06,.06,16),ink);c.position.set(x,h+.07,0);shelf.add(c)});
- put(shelf,.9,1.75,-1.7,null);
- /* طاولة العمل */
- const bench=new T.Group();bench.add(M(RB(3.2,1.05,1.35,.12,5),white));const st=M(RB(3.24,.06,1.39,.03,2),glow,false);st.position.y=.18;bench.add(st);
- const top=M(RB(3.3,.08,1.45,.04,3),pearl);top.position.y=.56;bench.add(top);put(bench,.35,.55,-.75,null);
- /* المجهر */
- const mic=new T.Group();
- mic.add(Object.assign(M(RB(.62,.08,.5,.04),ink),{}));
- const arm=M(RB(.14,.9,.18,.05),white);arm.position.set(-.18,.45,0);arm.rotation.z=.18;mic.add(arm);
- const stg=M(RB(.42,.04,.38,.02),ink);stg.position.set(.04,.36,0);mic.add(stg);
- const tube=M(new T.CylinderGeometry(.07,.09,.5,24),white);tube.position.set(.06,.78,0);tube.rotation.z=-.35;mic.add(tube);
- const eye=M(new T.CylinderGeometry(.05,.05,.16,20),teal);eye.position.set(-.04,1.04,0);eye.rotation.z=-.35;mic.add(eye);
- const obj=M(new T.CylinderGeometry(.035,.03,.14,16),teal);obj.position.set(.14,.5,0);mic.add(obj);
- put(mic,1.35,1.14,-.8,'bio');
- /* دورق مخروطي بسائل تركوازي */
- const lathe=(pts,m)=>M(new T.LatheGeometry(pts.map(([x,y])=>new T.Vector2(x,y)),40),m);
- const er=new T.Group();er.add(lathe([[0,0],[.34,0],[.36,.03],[.12,.52],[.11,.72],[.13,.74],[0,.74]],glass));
- const el=lathe([[0,.01],[.33,.01],[.34,.03],[.2,.3],[0,.3]],liq(0x19b5ae));el.userData.liq=1;er.add(el);put(er,-.2,1.14,-.55,'chem');
- /* دورق كروي بسائل لافندر */
- const rf=new T.Group();const rb=M(new T.SphereGeometry(.26,32,24),glass);rb.position.y=.26;rf.add(rb);const nk=M(new T.CylinderGeometry(.06,.06,.34,20),glass);nk.position.y=.62;rf.add(nk);
- const rl=M(new T.SphereGeometry(.235,32,24,0,Math.PI*2,Math.PI*.42,Math.PI*.58),liq(0xa897ea));rl.position.y=.26;rl.userData.liq=1;rf.add(rl);put(rf,.45,1.14,-.95,'chem');
- /* كأس مدرجة بسائل سماوي */
- const bk=new T.Group();bk.add(M(new T.CylinderGeometry(.2,.2,.5,32,1,true),glass));const bl=M(new T.CylinderGeometry(.185,.185,.3,32),liq(0x7fbde8));bl.position.y=-.09;bl.userData.liq=1;bk.add(bl);
- for(let i=0;i<4;i++){const t=M(new T.BoxGeometry(.07,.008,.01),ink,false);t.position.set(.1,-.15+i*.1,.2);bk.add(t)}put(bk,-.85,1.39,-.95,'chem');
- /* البندول على طاولة جانبية صغيرة: الفيزياء */
- const pen=new T.Group();pen.add(M(RB(.9,.08,.5,.03),white));
- [-.38,.38].forEach(x=>{const p=M(new T.CylinderGeometry(.025,.025,1.1,12),ink);p.position.set(x,.58,0);pen.add(p)});
- const bar=M(new T.CylinderGeometry(.025,.025,.8,12),ink);bar.rotation.z=Math.PI/2;bar.position.y=1.12;pen.add(bar);
- const swing=new T.Group();swing.position.y=1.12;pen.add(swing);const str=M(new T.CylinderGeometry(.006,.006,.72,6),ink,false);str.position.y=-.36;swing.add(str);
- const bob=M(new T.SphereGeometry(.11,32,24),beige);bob.position.y=-.78;swing.add(bob);put(pen,1.85,.04,.95,'phys');
- /* حامل أنابيب اختبار */
- const rack=new T.Group();rack.add(M(RB(1.1,.1,.34,.03),white));const rt=M(RB(1.1,.06,.34,.03),white);rt.position.y=.34;rack.add(rt);
- [[-.36,0x19b5ae,.5],[-.12,0xa897ea,.35],[.12,0x7fbde8,.6],[.36,0xecd3ad,.42]].forEach(([x,c,f])=>{const t=M(new T.CapsuleGeometry(.06,.5,6,16),glass);t.position.set(x,.36,0);rack.add(t);const l=M(new T.CapsuleGeometry(.05,.5*f,6,16),liq(c));l.position.set(x,.36-.25*(1-f),0);l.userData.liq=1;rack.add(l)});
- put(rack,-1.45,.08,1.2,'chem');
- /* شاشة بيانات صغيرة */
- const cv=document.createElement('canvas');cv.width=256;cv.height=160;{const x=cv.getContext('2d');x.fillStyle='#eaf6fd';x.fillRect(0,0,256,160);x.strokeStyle='#19b5ae';x.lineWidth=6;x.lineCap='round';x.beginPath();[[20,120],[70,100],[110,108],[150,70],[200,56],[236,30]].forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.stroke();x.fillStyle='#b9a9ee';[30,70,110,150,190].forEach((a,i)=>x.fillRect(a,140-[20,34,28,46,58][i],22,[20,34,28,46,58][i]))}
- const tab=new T.Group();tab.add(M(RB(.9,.6,.05,.04),ink));const scr=M(new T.PlaneGeometry(.82,.52),new T.MeshBasicMaterial({map:new T.CanvasTexture(cv)}),false);scr.position.z=.03;scr.material.map.colorSpace=T.SRGBColorSpace;tab.add(scr);
- const leg=M(new T.CylinderGeometry(.02,.02,.3,8),ink);leg.position.set(0,-.4,-.05);tab.add(leg);tab.rotation.y=.2;put(tab,-1.05,1.68,-1.2,null);
- /* نبتة عصارية */
- const pl=new T.Group();pl.add(M(new T.CylinderGeometry(.24,.18,.34,32),white));
- for(let i=0;i<9;i++){const a=i/9*Math.PI*2,lf=M(new T.SphereGeometry(.11,16,12),mint);lf.scale.set(.6,1.4,.45);lf.position.set(Math.cos(a)*.1,.32,Math.sin(a)*.1);lf.rotation.set(Math.sin(a)*.7,0,-Math.cos(a)*.7);pl.add(lf)}
- const lc=M(new T.SphereGeometry(.09,16,12),P(0x5cb99d));lc.position.y=.34;lc.scale.y=1.4;pl.add(lc);put(pl,2.05,.21,-1.45,'bio');
- /* كرسي دائري */
- const stool=new T.Group();const seat=M(new T.CylinderGeometry(.32,.32,.08,32),teal);seat.position.y=.66;stool.add(seat);const sp=M(new T.CylinderGeometry(.04,.04,.6,12),white);sp.position.y=.33;stool.add(sp);const sb=M(new T.CylinderGeometry(.24,.24,.04,32),white);stool.add(sb);put(stool,.2,.04,.75,null);
- /* ظل على الأرض */
- const sh=new T.Mesh(new T.PlaneGeometry(30,30),new T.ShadowMaterial({opacity:.1}));sh.rotation.x=-Math.PI/2;sh.position.y=-.36;sh.receiveShadow=true;scene.add(sh);
- world.traverse(o=>{if(o.isMesh&&o.material===pane)o.castShadow=false});
- /* الحجم والزاوية */
- const fit=()=>{const w=gl.clientWidth,h=gl.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;const k=w/h<.9?1.1:w/h<1.2?1.22:1.12;cam.position.set(8.2*k,6.4*k,9*k);cam.lookAt(0,.55,0);cam.updateProjectionMatrix();base0=cam.position.clone()};
- let base0=null;new ResizeObserver(fit).observe(gl);fit();
- /* التفاعل: سحب للتدوير، وميل مع المؤشر، وابتعاد مع التمرير */
- const s={vy:0,d:null,tx:0,ty:0,scroll:0,hover:null,t:0,ang:0};
- gl.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;s.d=e.clientX;gl.setPointerCapture(e.pointerId);gl.style.cursor='grabbing'});
- gl.addEventListener('pointermove',e=>{const b=gl.getBoundingClientRect();s.tx=(e.clientX-b.left)/b.width-.5;s.ty=(e.clientY-b.top)/b.height-.5;if(s.d!==null){s.vy=(e.clientX-s.d)*.006;s.d=e.clientX}});
- const up=()=>{s.d=null;gl.style.cursor=''};gl.addEventListener('pointerup',up);gl.addEventListener('pointercancel',up);gl.addEventListener('pointerleave',()=>{s.tx=s.ty=0;s.hover=null;tip.classList.remove('on')});
- let t0=null;gl.addEventListener('touchstart',e=>{t0=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});
- gl.addEventListener('touchmove',e=>{if(!t0)return;const dx=e.touches[0].clientX-t0[0],dy=e.touches[0].clientY-t0[1];if(Math.abs(dx)>Math.abs(dy)){s.vy=dx*.006;t0=[e.touches[0].clientX,e.touches[0].clientY]}},{passive:true});
- /* اسم التخصص عند المرور، والانتقال إليه عند الضغط */
- const NM={bio:'الأحياء',chem:'الكيمياء',phys:'الفيزياء'},IX={bio:0,chem:1,phys:2},ray=new T.Raycaster(),pt=new T.Vector2(),tip=document.createElement('span');tip.className='tip3';tip.setAttribute('aria-hidden','true');stage.append(tip);
- const pick=e=>{const b=gl.getBoundingClientRect();pt.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);ray.setFromCamera(pt,cam);const h=ray.intersectObjects(parts,true)[0];if(!h)return null;let o=h.object;while(o&&!parts.includes(o))o=o.parent;return o?.userData.tag?o:null};
- if(fine)gl.addEventListener('pointermove',e=>{if(s.d!==null)return;const o=pick(e);s.hover=o;gl.style.cursor=o?'pointer':'';if(o){const b=gl.getBoundingClientRect();tip.textContent=NM[o.userData.tag];tip.style.transform=`translate(${e.clientX-b.left+14}px,${e.clientY-b.top-36}px)`;tip.classList.add('on')}else tip.classList.remove('on')});
- let dn=null;gl.addEventListener('pointerdown',e=>dn=[e.clientX,e.clientY]);
- gl.addEventListener('click',e=>{if(!dn||Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>6)return;const o=pick(e);if(o)dispatchEvent(new CustomEvent('athar-field',{detail:IX[o.userData.tag]}))});
- /* الرسم */
- let vis=false,raf=0,last=0;
- const frame=dt=>{s.t+=dt;if(s.d===null&&!A.calm())s.ang=Math.sin(s.t*.25)*.22;world.rotation.y+=s.vy;s.vy*=.93;root.rotation.y+=(s.ang-root.rotation.y)*.03;
-  swing.rotation.z=A.calm()?.3:Math.sin(s.t*2.2)*.42;
-  for(const o of parts){const k=o===s.hover?1:0;o.userData.h=(o.userData.h||0)+(k-(o.userData.h||0))*Math.min(1,dt*10);const hv=o.userData.h;o.position.y=(o.userData.lift??o.userData.home)+hv*.08}
-  if(base0){cam.position.set(base0.x+s.tx*1.2,base0.y-s.ty*.8+s.scroll*2.2,base0.z+s.scroll*3);cam.lookAt(0,.55+s.scroll*.6,0)}
-  r.render(scene,cam)};
- const tick=t=>{raf=0;const dt=Math.min(.05,(t-(last||t))/1000);last=t;frame(dt);if(vis&&!A.calm()&&!document.hidden)raf=requestAnimationFrame(tick)};
- const go=()=>{if(!raf&&vis&&!A.calm()){last=0;raf=requestAnimationFrame(tick)}};
- new IntersectionObserver(e=>{vis=e[0].isIntersecting;vis&&(A.calm()?frame(0):go())},{rootMargin:'60px'}).observe(gl);
- addEventListener('athar-motion',()=>A.calm()?(assemble(true),frame(0)):go());document.addEventListener('visibilitychange',go);
- /* التركيب: المنصة ترتفع، ثم تهبط القطع وتمتلئ السوائل */
- const liqs=[];world.traverse(o=>o.userData.liq&&liqs.push(o));
- const hidden=()=>{root.scale.setScalar(.001);for(const o of parts)o.userData.lift=o.userData.home+3.5;for(const l of liqs)l.scale.y=.001};
- const assemble=(now)=>{if(now||!window.gsap||A.calm()){root.scale.setScalar(1);for(const o of parts)o.userData.lift=o.userData.home;for(const l of liqs)l.scale.y=1;return}
-  hidden();const tl=gsap.timeline();tl.to(root.scale,{x:1,y:1,z:1,duration:1.3,ease:'expo.out'},0);
-  parts.forEach((o,i)=>tl.to(o.userData,{lift:o.userData.home,duration:1,ease:'bounce.out'},.45+i*.11));
-  tl.to(liqs.map(l=>l.scale),{y:1,duration:1.2,stagger:.06,ease:'power2.out'},1.5)};
- stage.classList.add('three');
- A.lab3={st:s,assemble,draw:()=>frame(0)};
- if(A.introPending)hidden();else if(!A.calm())assemble();else assemble(true);
- go();if(A.calm())frame(0);
- dispatchEvent(new Event('athar-lab3'));
+if(!canGL||(navigator.deviceMemory||8)<2){H.classList.add('gate-off');return}
+H.classList.add('gate-on');if(A.calm())H.classList.add('gate-still');
+boot().catch(e=>{console.warn('gate',e);H.classList.remove('gate-on');H.classList.add('gate-off')});
+
+async function boot(){
+ const T=await import('./js/three.min.js');
+ const cv=document.createElement('canvas');cv.setAttribute('role','img');cv.setAttribute('aria-label','مختبر علوم بقبة من ألواح بيضاء وسط أرض يغطيها الضباب، وفوقه سارية تدور حولها ذرة');box.append(cv);
+ const r=new T.WebGLRenderer({canvas:cv,antialias:!mob(),powerPreference:'high-performance'});
+ r.setPixelRatio(Math.min(mob()?1.4:1.6,devicePixelRatio||1));r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.NeutralToneMapping;r.toneMappingExposure=1.08;
+ const SH=!mob();if(SH){r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap}
+ const FOG=new T.Color(0xe8f0f5);
+ const scene=new T.Scene();scene.background=FOG.clone();scene.fog=new T.Fog(FOG.clone(),16,62);
+ const cam=new T.PerspectiveCamera(36,1,.1,140);
+ const pm=new T.PMREMGenerator(r);scene.environment=pm.fromScene(new T.RoomEnvironment(),.04).texture;scene.environmentIntensity=.55;
+ scene.add(new T.HemisphereLight(0xf4f9ff,0xcfdbe4,1.25));
+ const sun=new T.DirectionalLight(0xfff8ef,2.6);sun.position.set(-14,13,9);scene.add(sun);
+ if(SH){sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=6;sun.shadow.bias=-.0005;Object.assign(sun.shadow.camera,{left:-12,right:12,top:12,bottom:-12,near:2,far:50})}
+ let sd=3;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+ /* ضجيج للتضاريس */
+ const hsh=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)};
+ const vn=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),f=x-i,g=y-j,u=f*f*(3-2*f),v=g*g*(3-2*g);return (hsh(i,j)*(1-u)+hsh(i+1,j)*u)*(1-v)+(hsh(i,j+1)*(1-u)+hsh(i+1,j+1)*u)*v};
+ const fbm=(x,y)=>{let a=0,s=.5;for(let k=0;k<4;k++){a+=vn(x,y)*s;x*=2.03;y*=2.03;s*=.5}return a};
+ const height=(x,z)=>{const d=Math.hypot(x,z);const dune=(fbm(x*.06+3,z*.06)-.5)*7+(fbm(x*.18,z*.18)-.5)*1.4;const hill=Math.max(0,1-d/14)**2*1.6;const flat=Math.min(1,Math.max(0,(d-6.5)/6));return hill+dune*flat-(d>40?(d-40)*.15:0)};
+ /* الأرض */
+ const seg=mob()?110:190,tg=new T.PlaneGeometry(180,180,seg,seg);tg.rotateX(-Math.PI/2);
+ const tp=tg.attributes.position,tc=new Float32Array(tp.count*3),cA=new T.Color(0xf7fbfd),cB=new T.Color(0xd3e2ec);
+ for(let i=0;i<tp.count;i++){const x=tp.getX(i),z=tp.getZ(i),y=height(x,z);tp.setY(i,y);const k=Math.min(1,Math.max(0,.55-y*.18+(fbm(x*.3,z*.3)-.5)*.4));const c=cA.clone().lerp(cB,k);tc.set([c.r,c.g,c.b],i*3)}
+ tg.setAttribute('color',new T.BufferAttribute(tc,3));tg.computeVertexNormals();
+ const ground=new T.Mesh(tg,new T.MeshStandardMaterial({vertexColors:true,roughness:.93,metalness:0}));ground.receiveShadow=SH;scene.add(ground);
+ const baseY=height(0,0);
+ /* المختبر: قبة من ألواح بيضاء */
+ const lab=new T.Group();lab.position.y=baseY-.15;scene.add(lab);
+ const tile=new T.MeshPhysicalMaterial({color:0xf6f9fb,roughness:.55,clearcoat:.3,clearcoatRoughness:.5});
+ const warm=new T.MeshStandardMaterial({color:0xe9fbf7,emissive:0x7fe3da,emissiveIntensity:1.4,roughness:.4});
+ const Rd=3.4,rows=9,pos=[],glowAt=[];
+ for(let k=0;k<rows;k++){const a0=k/rows*Math.PI/2*0.93,a1=(k+1)/rows*Math.PI/2*0.93,am=(a0+a1)/2,rr=Math.cos(am)*Rd,y=Math.sin(am)*Rd,n=Math.max(6,Math.round(2*Math.PI*rr/.95));
+  for(let m=0;m<n;m++){const t=(m+(k%2)*.5)/n*Math.PI*2;if(k<3&&Math.abs(((t+Math.PI*2)%(Math.PI*2))-Math.PI/2)<.42)continue;/* فتحة الباب */
+   pos.push([Math.cos(t)*rr,y,Math.sin(t)*rr,t,am,2*Math.PI*rr/n*.92,(a1-a0)*Rd*.9]);if(k===3&&m%4===1)glowAt.push(pos.length-1)}}
+ const bg=new T.RoundedBoxGeometry(1,1,.32,2,.07),dome=new T.InstancedMesh(bg,tile,pos.length),O=new T.Object3D();
+ pos.forEach(([x,y,z,t,am,w,h],i)=>{O.position.set(x,y,z);O.rotation.set(0,0,0);O.lookAt(x*2,y*2+ (Math.tan(am)*0),z*2);O.rotateX(-am*0);O.lookAt(0,0,0);O.rotateY(Math.PI);O.rotateX(0);O.scale.set(w,h,1);
+  /* اتجاه اللوح نحو الخارج مع ميل القبة */
+  O.rotation.set(0,0,0);O.position.set(x,y,z);const q=new T.Object3D();q.position.set(x,y,z);q.lookAt(x*3,y*3,z*3);O.quaternion.copy(q.quaternion);O.scale.set(w,h,1);
+  O.updateMatrix();dome.setMatrixAt(i,O.matrix)});
+ dome.castShadow=dome.receiveShadow=SH;lab.add(dome);
+ /* نوافذ مضيئة */
+ glowAt.forEach(i=>{const [x,y,z,,,w,h]=pos[i],m=new T.Mesh(new T.PlaneGeometry(w*.6,h*.55),warm);m.position.set(x*1.055,y*1.055,z*1.055);m.lookAt(x*3,y*3,z*3);lab.add(m)});
+ /* القمة الزجاجية والضوء الداخلي */
+ const capR=Math.cos(Math.PI/2*.93)*Rd+.25;
+ const cap=new T.Mesh(new T.SphereGeometry(capR,40,20,0,Math.PI*2,0,Math.PI/2),new T.MeshPhysicalMaterial({color:0xe9fbf7,roughness:.05,transmission:mob()?0:.9,transparent:true,opacity:mob()?.55:1,thickness:.3,emissive:0x5fd6cb,emissiveIntensity:.35}));cap.position.y=Rd*.985;lab.add(cap);
+ /* النفق والمدخل */
+ const tun=new T.Group();tun.position.set(0,0,Rd*.78);lab.add(tun);
+ for(let s=0;s<3;s++)for(let m=0;m<7;m++){const t=m/6*Math.PI,b=new T.Mesh(bg,tile);b.position.set(Math.cos(t)*1.35,Math.sin(t)*1.35,s*.72+(m%2)*.1);b.lookAt(Math.cos(t)*3,Math.sin(t)*3,b.position.z);b.scale.set(.62,.7,1);b.castShadow=b.receiveShadow=SH;tun.add(b)}
+ const door=new T.Mesh(new T.PlaneGeometry(2.1,2.2),new T.MeshBasicMaterial({color:0xdff8f4}));door.position.set(0,.85,-.05);tun.add(door);
+ const doorGlow=new T.Mesh(new T.PlaneGeometry(2.4,2.4),new T.MeshBasicMaterial({color:0x9ff0e8,transparent:true,opacity:.35,depthWrite:false}));doorGlow.position.set(0,.95,0);tun.add(doorGlow);
+ /* السارية والذرة */
+ const mast=new T.Mesh(new T.CylinderGeometry(.05,.07,2.2,10),new T.MeshStandardMaterial({color:0x2c3a50,roughness:.5}));mast.position.y=Rd+1.1;mast.castShadow=SH;lab.add(mast);
+ const atom=new T.Group();atom.position.y=Rd+2.3;lab.add(atom);
+ const core=new T.Mesh(new T.SphereGeometry(.26,24,16),new T.MeshStandardMaterial({color:0x19b5ae,emissive:0x19b5ae,emissiveIntensity:.6,roughness:.3}));atom.add(core);
+ const ringM=new T.MeshStandardMaterial({color:0x2c3a50,roughness:.35,metalness:.2}),eM=new T.MeshStandardMaterial({color:0x8d7bcf,emissive:0x8d7bcf,emissiveIntensity:.5});
+ const orb=[0,1,2].map(k=>{const g=new T.Group();g.rotation.set(Math.PI/2+k*1.05,k*.6,0);const tr=new T.Mesh(new T.TorusGeometry(.8,.022,8,80),ringM);g.add(tr);const e=new T.Mesh(new T.SphereGeometry(.09,16,12),eM);e.position.x=.8;g.add(e);atom.add(g);return g});
+ /* معدات حول المختبر */
+ const crate=(x,z,s,ry)=>{const b=new T.Mesh(new T.RoundedBoxGeometry(s,s*.8,s,2,.06),tile);b.position.set(x,height(x,z)+s*.35,z);b.rotation.y=ry;b.castShadow=b.receiveShadow=SH;scene.add(b)};
+ crate(4.6,4.2,.9,.4);crate(5.4,3.3,.6,.9);crate(-5,3.8,.75,-.3);
+ const flaskM=new T.MeshPhysicalMaterial({color:0xffffff,roughness:.05,transmission:mob()?0:.9,transparent:true,opacity:mob()?.5:1,thickness:.2});
+ const fl=new T.Mesh(new T.LatheGeometry([[0,0],[.55,0],[.6,.1],[.25,.9],[.18,1.3],[.2,1.35]].map(([a,b])=>new T.Vector2(a,b)),32),flaskM);fl.position.set(-4.4,height(-4.4,5.2),5.2);fl.scale.setScalar(.9);scene.add(fl);
+ const liq=new T.Mesh(new T.LatheGeometry([[0,0],[.5,0],[.54,.1],[.36,.45],[0,.45]].map(([a,b])=>new T.Vector2(a,b)),32),new T.MeshStandardMaterial({color:0x5fd6cb,emissive:0x2bb5a8,emissiveIntensity:.5,roughness:.2}));liq.position.copy(fl.position);liq.position.y+=.02;liq.scale.setScalar(.88);scene.add(liq);
+ /* ظل ناعم تحت القبة للجوال */
+ if(!SH){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),gr=x.createRadialGradient(64,64,10,64,64,64);gr.addColorStop(0,'rgba(60,80,100,.35)');gr.addColorStop(1,'rgba(60,80,100,0)');x.fillStyle=gr;x.fillRect(0,0,128,128);
+  const sh=new T.Mesh(new T.PlaneGeometry(10,10),new T.MeshBasicMaterial({map:new T.CanvasTexture(c),transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=baseY+.02;scene.add(sh)}
+ /* ضباب منخفض وجزيئات عالقة */
+ const sp=(a)=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),gr=x.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,`rgba(255,255,255,${a})`);gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(0,0,128,128);return new T.CanvasTexture(c)};
+ const mistTex=sp(.9),mists=[];
+ for(let i=0;i<(mob()?10:18);i++){const m=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:mistTex,transparent:true,opacity:.55,depthWrite:false}));const a=rnd()*6.28,d=6+rnd()*20;m.position.set(Math.cos(a)*d,0,Math.sin(a)*d);m.position.y=height(m.position.x,m.position.z)+.6+rnd()*1.2;const s=8+rnd()*10;m.scale.set(s,s*.4,1);m.userData={a,d,v:(rnd()-.5)*.02};scene.add(m);mists.push(m)}
+ const NP=mob()?500:1400,pp=new Float32Array(NP*3);for(let i=0;i<NP;i++){pp[i*3]=(rnd()-.5)*50;pp[i*3+1]=rnd()*14;pp[i*3+2]=(rnd()-.5)*50}
+ const pg=new T.BufferGeometry();pg.setAttribute('position',new T.BufferAttribute(pp,3));
+ const dust=new T.Points(pg,new T.PointsMaterial({map:sp(1),size:.12,transparent:true,opacity:.85,depthWrite:false,color:0xffffff}));scene.add(dust);
+ /* الكاميرا والتمرير */
+ const st={p:0,t:0},K={x:0,y:0,z:0,lx:0,ly:0,lz:0};
+ const path=p=>{/* 0: لقطة واسعة، 1: داخل المدخل */
+  const e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+  const a=.5-e*.5+Math.sin(st.t*.06)*.06*(1-e),dist=(mob()?20:23)-e*(mob()?12:15),ht=(mob()?6.5:6.8)-e*(mob()?3.6:5);
+  const dz=Rd*.78+2.2;/* فم النفق */
+  const wide=[Math.sin(a)*dist,baseY+ht,Math.cos(a)*dist],near=[0,baseY+1.05,dz+2.2];
+  const m=Math.max(0,(e-.55)/.45);
+  const ox=(mob()?0:3.6)*(1-e),oy=(mob()?-2.5:0)*(1-e);/* إزاحة المختبر عن النص */
+  K.x=wide[0]*(1-m)+near[0]*m+ox;K.y=wide[1]*(1-m)+near[1]*m;K.z=wide[2]*(1-m)+near[2]*m-m*1.6;
+  K.lx=ox;K.ly=baseY+1.8-e*.8+oy;K.lz=e*Rd*.78};
+ const M={x:0,y:0,sx:0,sy:0};if(matchMedia('(hover:hover) and (pointer:fine)').matches)addEventListener('pointermove',e=>{M.x=e.clientX/innerWidth-.5;M.y=e.clientY/innerHeight-.5},{passive:true});
+ const veil=H.querySelector('.gate-veil');
+ let target=0,raf=0,last=0,vis=true;
+ const size=()=>{const w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<.8?52:36;cam.updateProjectionMatrix()};
+ const frame=t=>{raf=0;const dt=Math.min(.05,(t-(last||t))/1000);last=t;const calm=A.calm();
+  st.p+=(target-st.p)*(calm?1:Math.min(1,dt*4));if(!calm)st.t+=dt;
+  path(calm?0:st.p);M.sx+=(M.x-M.sx)*.04;M.sy+=(M.y-M.sy)*.04;
+  const k=1-st.p;cam.position.set(K.x+M.sx*1.2*k,K.y-M.sy*.6*k,K.z);cam.lookAt(K.lx,K.ly,K.lz);
+  /* الضباب يزداد عند الدخول */
+  const f=Math.max(0,(st.p-.5)/.42);scene.fog.near=16-f*15.5;scene.fog.far=62-f*58;scene.fog.color.copy(FOG).lerp(new T.Color(0xffffff),f);scene.background.copy(scene.fog.color);
+  if(veil)veil.style.opacity=Math.min(1,Math.max(0,(st.p-.78)/.17)).toFixed(3);
+  atom.rotation.y=st.t*.5;orb.forEach((g,i)=>g.children[1].position.set(Math.cos(st.t*(1.4+i*.3)+i)*.8,Math.sin(st.t*(1.4+i*.3)+i)*.8,0));
+  doorGlow.material.opacity=.28+Math.sin(st.t*1.5)*.08;
+  mists.forEach(m=>{m.userData.a+=m.userData.v*dt;m.position.x=Math.cos(m.userData.a)*m.userData.d;m.position.z=Math.sin(m.userData.a)*m.userData.d;m.lookAt(cam.position)});
+  for(let i=0;i<NP;i++){pp[i*3+1]-=dt*.25*(.5+(i%7)/7);pp[i*3]+=Math.sin(st.t*.5+i)*dt*.08;if(pp[i*3+1]<0)pp[i*3+1]=14}pg.attributes.position.needsUpdate=!calm;
+  r.render(scene,cam);
+  if(vis&&!document.hidden&&!calm)raf=requestAnimationFrame(frame)};
+ const go=()=>{if(!raf&&vis)raf=requestAnimationFrame(frame)};
+ new ResizeObserver(()=>{size();go()}).observe(box);size();
+ new IntersectionObserver(e=>{vis=e[0].isIntersecting;go()},{rootMargin:'60px'}).observe(box);
+ if(window.ScrollTrigger&&!H.classList.contains('gate-still'))ScrollTrigger.create({trigger:H,start:'top top',end:'bottom bottom',onUpdate:s=>{target=s.progress;go()},onRefresh:s=>{target=s.progress;go()}});
+ addEventListener('athar-motion',go);document.addEventListener('visibilitychange',go);
+ go();
 }
-if(canGL&&(navigator.deviceMemory||8)>=2){const run=()=>lab().catch(e=>{console.warn('lab3d',e);document.getElementById('stage')?.classList.remove('three')});document.readyState==='complete'?run():addEventListener('load',run,{once:true})}
+})();
 </script>
 <script type="module">/* مشاهد ثلاثية الأبعاد بمكتبة Three.js، تُحمَّل عند الحاجة فقط */
 const A=window.athar,fine=matchMedia('(hover:hover) and (pointer:fine)').matches,wide=()=>innerWidth>900;
