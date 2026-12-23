@@ -792,7 +792,32 @@ const route=()=>{const h=location.hash.slice(1),r=V.includes(h),was=!!at;if(!was
 const prog=()=>{const m=R.scrollHeight-innerHeight;$('prog').style.transform=`scaleX(${at&&m>200?Math.min(1,scrollY/m):0})`};addEventListener('scroll',prog,{passive:true});
 $('subj').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...b.parentNode.children].forEach((x,i)=>{x.setAttribute('aria-pressed',x===b);$('sj'+i).hidden=x!==b})};
 const tcPick=k=>{[...$('tcs').children].forEach((x,i)=>{x.setAttribute('aria-pressed',i===k);$('tc'+i).hidden=i!==k})};$('tcs').onclick=e=>{const b=e.target.closest('button');if(b)tcPick([...b.parentNode.children].indexOf(b))};document.addEventListener('click',e=>{const a=e.target.closest('a[href="#training-courses"]');if(!a)return;if(a.dataset.tc)tcPick(+a.dataset.tc);else if(a.closest('#weeks')&&!a.closest('#w6'))tcPick(3)});
-addEventListener('hashchange',route);if(V.includes(location.hash.slice(1))){at=location.hash.slice(1);show(at,true)}
+addEventListener('hashchange',route);
+/* ذاكرة التصفح: لكل خطوة في السجل موضع تمرير خاص بها */
+{try{history.scrollRestoration='manual'}catch(e){}
+ const PK='athar-pos:',key=()=>history.state&&history.state.k,
+  mk=()=>{try{history.replaceState({...(history.state||{}),k:Date.now().toString(36)+Math.random().toString(36).slice(2,6)},'')}catch(e){}},
+  rd=k=>{try{return JSON.parse(sessionStorage.getItem(PK+k))}catch(e){return null}},
+  wr=(k,v)=>{try{sessionStorage.setItem(PK+k,JSON.stringify(v))}catch(e){}};
+ let busy=0,rq=0,cancel=null;
+ const save=()=>{rq=0;const k=key();if(!k||busy)return;wr(k,{y:Math.round(scrollY),h:location.hash,t:Date.now()})};
+ addEventListener('scroll',()=>{if(!rq)rq=requestAnimationFrame(save)},{passive:true});
+ addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+ const refresh=()=>{try{(window.ScrollTrigger||window.gsap?.ScrollTrigger)?.refresh?.()}catch(e){}};
+ const restore=p=>{cancel?.();if(!p||p.y==null)return;busy=1;const t0=performance.now();let done=0,stop=0;
+  const quit=()=>{stop=1;busy=0;cancel=null;['wheel','touchstart','keydown','pointerdown'].forEach(e=>removeEventListener(e,quit))};
+  ['wheel','touchstart','keydown','pointerdown'].forEach(e=>addEventListener(e,quit,{passive:true}));cancel=quit;
+  const step=()=>{if(stop)return;const now=performance.now(),max=document.documentElement.scrollHeight-innerHeight;
+   if(max>=p.y-2){scrollTo({top:p.y,behavior:'instant'});if(!done){done=now;refresh()}}
+   else if(now-t0>2500){scrollTo({top:Math.max(0,max),behavior:'instant'});refresh();quit();return}
+   if(done&&now-done>700){quit();return}
+   setTimeout(step,80)};
+  setTimeout(step,60)};
+ const arrive=()=>{const k=key();if(k){const p=rd(k);if(p&&p.h===location.hash){restore(p);return}}if(!k)mk()};
+ addEventListener('popstate',()=>{if(key())setTimeout(arrive,0)});
+ addEventListener('hashchange',()=>{if(!key())mk()});
+ if(key()){const p=rd(key());if(p&&p.h===location.hash)addEventListener('load',()=>restore(p),{once:true})}else mk()}
+if(V.includes(location.hash.slice(1))){at=location.hash.slice(1);show(at,true)}
 /* القسم الظاهر في الشريط */
 const links=[...document.querySelectorAll('header nav a')],io1=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)for(const l of links)l.hash==='#'+e.target.id?l.setAttribute('aria-current','true'):l.removeAttribute('aria-current')},{rootMargin:'-45% 0px -50% 0px'});
 /* الجوال: شريط الأقسام يُظهر القسم الحالي في منتصفه */
