@@ -378,6 +378,13 @@ html.still *,html.still *::before,html.still *::after{animation:none!important;t
 
 footer .cr{display:block;margin-top:14px;font-size:14px;opacity:.75}
 footer .in{flex-wrap:wrap}
+
+/* تقرير مقفل */
+.rp[data-lock]>:not(.lockv){display:none!important}
+.lockv{max-width:560px;margin:18vh auto;text-align:center;padding:36px 24px;border:1px solid var(--ln,#d9e3e6);border-radius:18px;background:#fff}
+.lockv b{display:block;font-size:24px;margin-bottom:10px}
+.lockv p{margin:0 0 22px;opacity:.8}
+.lkt{opacity:.7;font-weight:400}
 </style>
 </head>
 <body>
@@ -772,6 +779,11 @@ lib.onclick=e=>{if(e.target===lib||e.target.closest('a,.x'))lib.close()};
 /* التنقل بين الصفحات */
 const V=[...document.querySelectorAll('.rp')].map(e=>e.id),mn=$('top');
 for(const [i,r] of all.entries()){const a=all[i-1],b=all[i+1];$(r[0])?.insertAdjacentHTML('beforeend',`<nav class="nxt" aria-label="تقارير أخرى">${a?`<a href="#${a[0]}"><small>السابق</small>${a[1]}</a>`:''}${b?`<a href="#${b[0]}"><small>التالي</small>${b[1]}</a>`:''}</nav>`)}
+/* تقارير مقفلة حتى موعدها */
+const LK={'closing-meeting':Date.parse('2026-12-27T00:00:00+03:00')};
+for(const [id,t] of Object.entries(LK)){if(Date.now()>=t)continue;const a=$(id);if(!a)continue;a.dataset.lock='1';
+ a.insertAdjacentHTML('afterbegin','<div class="lockv"><b>يُفتح يوم الأحد 18/7/1448هـ</b><p>محضر الاجتماع الختامي جاهز، ويُتاح في موعد الاجتماع.</p><a class="btn" href="#plan">العودة إلى الخطة</a></div>');
+ for(const l of document.querySelectorAll(`a[href="#${id}"]`)){l.classList.add('lkd');if(!l.closest('.rp'))l.insertAdjacentHTML('beforeend','<small class="lkt"> (يُفتح الأحد)</small>')}}
 let at='',keep=0;
 const show=(h,r)=>{mn.hidden=r;R.classList.toggle('rpv',!!r);for(const v of V)$(v).hidden=v!==h;prog();if(r)scrollTo({top:0,behavior:'instant'})};
 const route=()=>{const h=location.hash.slice(1),r=V.includes(h),was=!!at;if(!was&&r)keep=scrollY;
