@@ -778,7 +778,13 @@ lib.onclick=e=>{if(e.target===lib||e.target.closest('a,.x'))lib.close()};
 {const h=lib.querySelector('.lh');let y0=null,t0=0,dy=0;h.onpointerdown=e=>{if(innerWidth>900||e.target.closest('input,button'))return;y0=e.clientY;t0=e.timeStamp;dy=0;h.setPointerCapture(e.pointerId);lib.style.transition='none'};h.onpointermove=e=>{if(y0===null)return;dy=e.clientY-y0;lib.style.transform=`translateY(${dy>0?dy:dy/8}px)`};h.onpointerup=h.onpointercancel=e=>{if(y0===null)return;const v=dy/(e.timeStamp-t0);y0=null;lib.style.transition='';lib.style.transform='';if(dy>120||v>.5)lib.close()}}
 /* التنقل بين الصفحات */
 const V=[...document.querySelectorAll('.rp')].map(e=>e.id),mn=$('top');
-for(const [i,r] of all.entries()){const a=all[i-1],b=all[i+1];$(r[0])?.insertAdjacentHTML('beforeend',`<nav class="nxt" aria-label="تقارير أخرى">${a?`<a href="#${a[0]}"><small>السابق</small>${a[1]}</a>`:''}${b?`<a href="#${b[0]}"><small>التالي</small>${b[1]}</a>`:''}</nav>`)}
+/* السابق والتالي: بترتيب أسابيع الخطة، وما ليس في الخطة يبقى بترتيبه السابق */
+const PS=[],seen=new Set(),TT=Object.fromEntries(all.map(r=>[r[0],r[1]]));
+for(const [w,i] of L)for(const h of [w[4],w[7]&&w[7][0]]){const id=(h||'').startsWith('#')?h.slice(1):'';if(!id||seen.has(id)||!$(id)?.classList.contains('rp'))continue;seen.add(id);PS.push([id,TT[id]||w[1],i+1])}
+const nl=(r,k)=>r?`<a href="#${r[0]}"><small>${k}${r[2]?` · الأسبوع ${r[2]}`:''}</small>${r[1]}</a>`:'';
+for(const [i,r] of PS.entries())$(r[0]).insertAdjacentHTML('beforeend',`<nav class="nxt" aria-label="أنشطة الخطة">${nl(PS[i-1],'السابق')}${nl(PS[i+1],'التالي')}</nav>`);
+const rest=all.filter(r=>!seen.has(r[0]));
+for(const [i,r] of rest.entries()){const a=rest[i-1],b=rest[i+1];$(r[0])?.insertAdjacentHTML('beforeend',`<nav class="nxt" aria-label="تقارير أخرى">${nl(a,'السابق')}${nl(b,'التالي')}</nav>`)}
 /* تقارير مقفلة حتى موعدها */
 const LK={'closing-meeting':Date.parse('2026-12-27T00:00:00+03:00')};
 for(const [id,t] of Object.entries(LK)){if(Date.now()>=t)continue;const a=$(id);if(!a)continue;a.dataset.lock='1';
